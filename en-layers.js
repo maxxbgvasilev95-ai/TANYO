@@ -87,8 +87,8 @@ let last=-1,queued=false
 function renderLayers(){
  queued=false
  const box=root.getBoundingClientRect()
- if(box.bottom<0||box.top>innerHeight)return
- let p=Math.max(0,Math.min(1,-box.top/(box.height-scene.offsetHeight)))
+ if(document.hidden||box.bottom<0||box.top>innerHeight)return
+ let p=Math.max(0,Math.min(1,-box.top/Math.max(1,box.height-scene.offsetHeight)))
  const index=p<.26?0:p<.56?1:p<.84?2:3
  if(last!==index){
  last=index
@@ -102,16 +102,19 @@ function renderLayers(){
  root.querySelector('p').textContent=body
  buttons.forEach((b,j)=>b.setAttribute('aria-current',j===index))
  }
+ const cuts=[0,.26,.56,.84,1]
+ const fade=reduced.matches?1:Math.max(0,Math.min(1,index>0?(p-cuts[index])/.045:1,index<3?(cuts[index+1]-p)/.045:1))
+ root.querySelectorAll('.layerText small,.layerText h2,.layerText p').forEach(el=>{el.style.transition='none';el.style.opacity=fade})
  if(reduced.matches)p=stops[index]
  const ramp=(a,b)=>ease((p-a)/(b-a)),open=1-ramp(.39,.64),spread=(.98+.02*ramp(0,.27))*open
  const w=stage.offsetWidth
  if(!exploded){
- const cuts=[0,.26,.56,.84,1]
  shots.forEach((shot,i)=>{
  const start=cuts[i],end=cuts[i+1],f=ease((p-start+.04)/(end-start+.08))
- shot.style.opacity=reduced.matches?Number(index===i):i===0?1:ramp(start-.045,start+.045)
- shot.style.visibility=(i===3||p<end+.05)?"visible":"hidden"
- shot.style.transform=i===3?"scale("+(1.14-.14*f)+")":"scale("+(1.07+.15*f)+") rotate("+((f-.5)*(i===1?-4:5))+"deg)"
+ shot.style.transition='none'
+ shot.style.opacity=index===i?fade:0
+ shot.style.visibility=index===i?'visible':'hidden'
+ shot.style.transform=reduced.matches?'none':i===3?"scale("+(1.14-.14*f)+")":"scale("+(1.07+.15*f)+") rotate("+((f-.5)*(i===1?-4:5))+"deg)"
  })
  root.style.setProperty("--progress",p*100+"%")
  return
@@ -130,6 +133,6 @@ function renderLayers(){
  resin.style.setProperty('--beam',(55+125*p-85*ramp(.68,1))+'%')
  root.style.setProperty('--progress',p*100+'%')
 }
-function queue(){if(!queued){queued=true;requestAnimationFrame(renderLayers)}}
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('load',queue);queue()
+function queue(){if(!document.hidden&&!queued){queued=true;requestAnimationFrame(renderLayers)}}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('load',queue);reduced.addEventListener('change',queue);document.addEventListener('visibilitychange',queue);queue()
 })()

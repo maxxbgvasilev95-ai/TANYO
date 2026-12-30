@@ -13,7 +13,7 @@ small{font:12px Arial;letter-spacing:.18em;text-transform:uppercase}
 #shop h2{font:normal clamp(38px,4.7vw,85px)/1 Book;margin:20px 0 42px;letter-spacing:-.03em;text-wrap:balance}
 #products,#quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}
 #products button{display:block;text-align:left;padding:0;font:14px Arial}
-#products span,#quotes button{display:block;aspect-ratio:1;background:url(collection.png) no-repeat;background-size:201%;width:100%;transition:.45s}
+#products span,#quotes button{display:block;aspect-ratio:1;background:url(collection-optimized.webp) no-repeat;background-size:201%;width:100%;transition:.45s}
 #products strong{display:block;font:normal clamp(20px,2.1vw,38px) Book;margin:18px 0 6px}
 #products button:hover span,#quotes button:hover{translate:0 -7px}
 #shop button:hover{color:inherit}
@@ -23,7 +23,7 @@ small{font:12px Arial;letter-spacing:.18em;text-transform:uppercase}
 .album{position:relative;aspect-ratio:1}
 .album div{position:absolute;inset:0 20% 20% 0;background:url(moments.png) 100% 0/201%;border:10px solid ivory;rotate:-7deg;box-shadow:0 12px 30px #0004}
 .album div+div{inset:39% 0 0 40%;rotate:9deg;background-position:0 0}
-#macro{aspect-ratio:1;background:url(collection.png) no-repeat;background-size:280%;border-radius:50% 50% 0 0}
+#macro{aspect-ratio:1;background:url(collection-optimized.webp) no-repeat;background-size:280%;border-radius:50% 50% 0 0}
 details{border-bottom:1px solid #98825e77;padding:20px 0}
 summary{cursor:pointer;font:normal clamp(23px,2vw,36px) Book}
 details[open] summary{margin-bottom:14px}
@@ -162,7 +162,7 @@ textarea{height:86px}textarea::placeholder{color:#eee2cf}form p{font-size:14px}#
 #past .archiveScene:before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:linear-gradient(100deg,#191a1d66,#17191cf2 59%,#17191ccc),
- url(archive-prints.png) center/50% auto repeat;
+ url(archive-prints-optimized.webp) center/50% auto repeat;
 }
 #past .archiveScene .album{width:100%;margin:0;isolation:isolate}
 #past .album>:is(i,div){
@@ -173,16 +173,16 @@ textarea{height:86px}textarea::placeholder{color:#eee2cf}form p{font-size:14px}#
 }
 #past .album>:is(i,div):after{content:"";position:absolute;inset:calc(-1 * var(--rim) - 1px);background:url(album-mounts.svg) center/100% 100% no-repeat;pointer-events:none}
 #past .album .church{--x:-15%;--y:-8%;--w:45%;--angle:-13deg;background:url(wedding.jpg) center/cover}
-#past .album .kiss{--x:29%;--y:-5%;--w:41%;--angle:8deg;background-image:url(archive-prints.png);background-position:100% 100%}
+#past .album .kiss{--x:29%;--y:-5%;--w:41%;--angle:8deg;background-image:url(archive-prints-optimized.webp);background-position:100% 100%}
 #past .album .dog{--x:-8%;--y:59%;--w:43%;z-index:1;--angle:9deg;background-image:url(moments.png);background-position:0 100%}
-#past .album .elder{--x:65%;--y:7%;--w:40%;--angle:-9deg;background:url(collection.png) 79% 15%/740%;filter:sepia(.53) saturate(.55)}
-#past .album .couple{--x:78%;--y:48%;--w:27%;--angle:11deg;background:url(collection.png) 77% 76%/750%;filter:sepia(.55) saturate(.45)}
+#past .album .elder{--x:65%;--y:7%;--w:40%;--angle:-9deg;background:url(collection-optimized.webp) 79% 15%/740%;filter:sepia(.53) saturate(.55)}
+#past .album .couple{--x:78%;--y:48%;--w:27%;--angle:11deg;background:url(collection-optimized.webp) 77% 76%/750%;filter:sepia(.55) saturate(.45)}
 #past .album div:first-of-type{--x:5%;--y:20%;--w:45%;--angle:-8deg}
 #past .album div:last-of-type{--x:33%;--y:44%;--w:49%;z-index:2;--angle:6deg}
 #past .album+div{position:relative;z-index:2}
 @media(max-width:850px){
  #past .archiveScene{grid-template-columns:100%;gap:10vw;padding-inline:7vw}
- #past .archiveScene:before{background-size:100% 100%,100% auto;background-image:linear-gradient(#191a1d55,#17191cf5 48%,#17191ce0),url(archive-prints.png)}
+ #past .archiveScene:before{background-size:100% 100%,100% auto;background-image:linear-gradient(#191a1d55,#17191cf5 48%,#17191ce0),url(archive-prints-optimized.webp)}
 }
 
 #shop #past .archiveScene h2{font-size:min(3.85vw,7vh);line-height:1.04}

@@ -12,6 +12,7 @@ let active=-1,pending=false
 const scenes=steps.map(([name,title,body,id,pair],i)=>{
  const num='0'+(i+1),layer=document.createElement('div'),page=document.createElement('div'),btn=document.createElement('button')
  layer.className='shot'
+ layer.style.transition='none';page.style.transition='none'
  const photo=document.createElement('div')
  photo.className='benchPhoto'
  photo.style.backgroundImage=pair?'url(hand-finish.png)':'url(casting.png)'
@@ -34,23 +35,27 @@ function distance(){return craft.offsetHeight-reel.parentElement.offsetHeight}
 function draw(){
  pending=false
  const box=craft.getBoundingClientRect()
- if(box.top>innerHeight*1.6||box.bottom<0)return
- const x=Math.min(5.999,Math.max(0,-box.top/distance()*6)),i=Math.floor(x),t=x-i
+ if(document.hidden||box.top>innerHeight||box.bottom<0)return
+ const x=Math.min(6,Math.max(0,-box.top/Math.max(1,distance())*6)),i=Math.min(5,Math.floor(x)),t=x-i
+ const fade=reduced.matches?1:Math.max(0,Math.min(1,i>0?t/.14:1,i<5?(1-t)/.14:1))
  if(i!==active){
  active=i
  scenes.forEach(({layer,page,btn},k)=>{
  layer.classList.toggle('lit',i===k);page.classList.toggle('lit',i===k);btn.setAttribute('aria-current',i===k)
  })
  }
- scenes.forEach(({btn},k)=>btn.style.setProperty('--fill',(k<i?100:k>i?0:Math.min(100,8+t*105))+'%'))
+ scenes.forEach(({layer,page,btn},k)=>{
+  layer.style.opacity=page.style.opacity=k===i?fade:0
+  btn.style.setProperty('--fill',(k<i?100:k>i?0:Math.min(100,8+t*105))+'%')
+ })
  if(!reduced.matches){
   const progress=t*t*(3-2*t)
   const zoom=i===5?1.015-.015*progress:1.04+.12*progress
   scenes[i].photo.style.transform='scale('+zoom+') rotate('+((i%2?-1:1)*(progress-.5)*(i===5?0:3))+'deg)'
- }
+ }else scenes[i].photo.style.transform='none'
 }
-function update(){if(!pending){pending=true;requestAnimationFrame(draw)}}
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('load',update);draw()
+function update(){if(!document.hidden&&!pending){pending=true;requestAnimationFrame(draw)}}
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('load',update);reduced.addEventListener('change',update);document.addEventListener('visibilitychange',update);draw()
 })()
 if(location.hash==='#craft')addEventListener('load',()=>{
  document.querySelector('#craft').scrollIntoView({behavior:'instant'})
