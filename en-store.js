@@ -1,0 +1,296 @@
+const picker=document.querySelector('select')
+let v=0
+function design(n){
+ v=n;picker.selectedIndex=n-1;document.body.className='v'+n+([1,3,5].includes(n)?' dark':'')
+ history.replaceState(null,'','?v='+n+location.hash)
+ const set=document.querySelector('#set')
+ document.querySelector("article").append(document.querySelector(".intro"))
+ set.innerHTML=['','<div class="stars"></div>','<div class="print"></div>','<div class="arch"></div>'.repeat(3),'<div class="detail"></div>','<div class="podium"></div>'][n]
+ if(n===1)for(let i=0;i<120;i++)set.firstChild.insertAdjacentHTML('beforeend','<i style="left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*6+'s"></i>')
+ if(n===4)set.firstChild.append(cards[(Math.round(t)+4)%4].firstChild.cloneNode(true))
+ if(n===2)album()
+ active=-1;render()
+}
+const $=q=>document.querySelector(q), stage=$('#stage'), reduced=matchMedia('(prefers-reduced-motion: reduce)'),mobile=matchMedia('(max-width:760px)')
+const items=[
+['Pearl white','Family','One photo. A lifetime.','#fff9ec','#fff7e2',123,17,391,491,116,150],
+['Satin gold','Anniversary','Love through the years.','#d49a4e','#f2bf75',743,15,398,498,116,150],
+['Gloss black','Pet','That loyal gaze at home.','#171618','#a6b69b',113,641,407,507,116,148],
+['Silver','For two','The beginning of “us”.','#b2b4b6','#b1c6df',738,642,402,504,115,148]]
+const side='M200 1 Q195 1 190 9L180 12L171 23Q159 23 151 36Q143 53 131 51Q125 39 118 51Q70 58 64 99Q25 121 34 166Q23 172 34 180Q42 194 24 207L15 226L4 239L1 250L7 261L17 270L25 291Q46 310 33 322Q24 327 35 339Q28 381 65 399Q76 438 119 450Q124 462 133 449Q145 448 151 463Q158 477 173 478L183 489L192 493L200 499'
+let cards=[],dots=[],active=-1,t=0,dest=0,id=0,local=false
+items.forEach(([finish,who,title,color,bg,x,y,w,h,rx,ry],i)=>{
+let card=document.createElement('button');card.className='item';card.setAttribute('aria-label',finish+' · '+who)
+card.innerHTML=`<svg viewBox="0 0 400 500"><defs><clipPath id="c${i}"><path d="${side}Z"/><path d="${side}Z" transform="translate(400 0) scale(-1 1)"/></clipPath><clipPath id="o${i}"><ellipse cx="200" cy="250" rx="${rx}" ry="${ry}"/></clipPath></defs><g clip-path="url(#c${i})"><image href="collection.png" width="${1254*400/w}" height="${1254*500/h}" x="${-x*400/w}" y="${-y*500/h}" preserveAspectRatio="none"/><image class="personal" clip-path="url(#o${i})" x="80" y="100" width="240" height="300" preserveAspectRatio="xMidYMid slice"/></g></svg>`
+card.onclick=()=>i===active?choose(i):go(i);stage.append(card);cards.push(card)
+const d=document.createElement('button');d.innerHTML='<i style="--c:'+color+'"></i>';d.setAttribute('aria-label',finish);d.title=finish;d.onclick=()=>go(i);$('#swatches').append(d);dots.push(d)
+})
+function render(){
+let current=(Math.round(t)+4)%4,m=mobile.matches,r=Math.min(innerWidth*(m?.49:.32),innerHeight*(m?.31:.62))
+if(!m&&[2,4].includes(v))r=Math.min(innerWidth*.205,innerHeight*.41);if(v===3)r=innerWidth*(m?.43:.345);if(v===5)r*=.83
+cards.forEach((card,i)=>{
+let theta=(i-t)*Math.PI/2,x=Math.sin(theta),z=Math.cos(theta),depth=(1-z)/2
+card.style.transform=`translate(-50%,-50%) translate3d(${x*r}px,${depth*innerHeight*([0,-.17,.12,0,-.19,-.12][v]||0)}px,${-depth*r*1.45}px) rotateY(${-x*[0,32,28,8,42,22][v]}deg) scale(${1-depth*(m?.68:v===3?.28:.54)})`
+card.style.opacity=Math.min(1,Math.max(0,(z+.65)/.65))
+card.style.pointerEvents=z<-.65?'none':'auto'
+if(card.tabIndex!==(z<-.65?-1:0))card.tabIndex=z<-.65?-1:0
+})
+$('.rays').style.transform='translateX('+((Math.max(0,Math.min(3,t))-1.5)*5)+'%)'
+$('#line div').style.transform='scaleX('+((Math.max(0,Math.min(3,t))+1)/4)+')'
+if(active===current)return
+active=current;if($("#finish").options.length&&scrollY<=innerHeight*1.35)syncShop(active)
+if(v===4){let zoom=cards[active].firstChild.cloneNode(true);zoom.querySelectorAll("defs").forEach(d=>d.remove());$(".detail").replaceChildren(zoom)}
+let [name,who,title,c,bg]=items[active]
+$('#caption').textContent=name+'  ·  '+(local?'Your photo':who)
+$('h1').textContent=local?'Your personal portrait.':title
+if(v===2)momentAt(active);else $(".kicker").textContent="Handcrafted portraits"
+$('h1').getAnimations().forEach(animation=>animation.cancel())
+if(!reduced.matches)$('h1').animate([{opacity:0,translate:'0 9px'},{opacity:1,translate:'0 0'}],{duration:330})
+$('#counter b').textContent='0'+(active+1);$('#tint').style.background=bg
+$('#scroll').textContent= "See how we make it　↓"
+dots.forEach((d,i)=>d.setAttribute('aria-pressed',i===active))
+}
+let lastTick=0,velocity=0,settleTimer
+function frame(now){
+ id=0
+ const dt=lastTick?Math.min(.05,(now-lastTick)/1000):1/60
+ lastTick=now
+ // Critically damped motion keeps velocity across direction changes.
+ const gap=t-dest, rate=15, decay=Math.exp(-rate*dt)
+ const slope=velocity+rate*gap
+ t=dest+(gap+slope*dt)*decay
+ velocity=(velocity-rate*slope*dt)*decay
+ if(reduced.matches||Math.abs(t-dest)<.0005&&Math.abs(velocity)<.01){
+  t=reduced.matches?Math.round(dest):dest
+  velocity=lastTick=0
+ }else id=requestAnimationFrame(frame)
+ render()
+}
+function update(event){
+ clearTimeout(settleTimer)
+ const range=$('#home').offsetHeight-innerHeight||1
+ const next=Math.max(0,Math.min(3,3*scrollY/range))
+ if(Math.abs(dest-next)<.003&&event?.type==='scroll')return
+ dest=next
+ if(next>0&&next<3&&Math.abs(next-Math.round(next))>.003){
+  settleTimer=setTimeout(()=>{dest=Math.round(next);if(!id)id=requestAnimationFrame(frame)},150)
+ }
+ if(!id)id=requestAnimationFrame(frame)
+}
+function go(n){
+ clearTimeout(settleTimer)
+ const target=(n+4)%4
+ const range=$('#home').offsetHeight-innerHeight
+ // Rebase by a full revolution so wrapping takes the short route.
+ t+=4*Math.round((target-t)/4)
+ dest=target
+ scrollTo({top:target*range/3,behavior:'instant'})
+ if(!id)id=requestAnimationFrame(frame)
+}
+$('#prev').onclick=()=>go(Math.round(dest)-1)
+$('#next').onclick=()=>go(Math.round(dest)+1)
+addEventListener('scroll',update,{passive:true});addEventListener('resize',update)
+addEventListener('keydown',e=>{if(scrollY<innerHeight*1.35&&!$('dialog').open&&['ArrowRight','ArrowLeft'].includes(e.key))go(Math.round(dest)+(e.key==='ArrowRight'?1:-1))})
+let sx,sy
+addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true})
+addEventListener('touchend',e=>{let dx=sx-e.changedTouches[0].clientX;if(scrollY<innerHeight*1.35&&!$('dialog').open&&Math.abs(dx)>Math.max(48,Math.abs(sy-e.changedTouches[0].clientY)))go(Math.round(dest)+Math.sign(dx))},{passive:true})
+function info(i){let d=$('dialog');$('h2').textContent=[items[active][0],'Our craft','Old photos'][i];$('p').textContent=['Choose a photo to preview all four finishes. The preview crops the image centrally on your device. Reload to restore the sample portraits.','We cast the ornate frame in a mould, print your portrait directly onto the stone and seal it with clear epoxy resin.','Photograph the original in daylight without flash. Include all four corners and send us the full-size image.'][i];d.showModal()}
+document.querySelectorAll('[data-info]').forEach(b=>b.onclick=()=>info(+b.dataset.info))
+$('input').onchange=e=>{let f=e.target.files[0];if(!f)return;let chosen=$("#finish").value;let u=URL.createObjectURL(f);document.querySelectorAll('.personal').forEach(el=>el.setAttribute('href',u));local=true;document.body.dataset.photo=u;active=-1;render();syncShop(+chosen)}
+update()
+picker.onchange=()=>design(picker.selectedIndex+1)
+design([1,2,3,4,5].includes(+location.search.slice(3))?+location.search.slice(3):2)
+function album(){
+ const page=$('.print')
+ for(let i=0;i<4;i++){
+ const layer=document.createElement('div')
+ layer.className='memory'
+ layer.style.setProperty('--x',i%2?'-75%':'-25%')
+ layer.style.setProperty('--y',i>1?'-75%':'-25%')
+ layer.innerHTML='<img alt="" src="archive-prints.png">'
+ page.append(layer)
+ }
+ page.append($('.intro'))
+ $('.intro').setAttribute('aria-live','polite')
+}
+function momentAt(i){
+ const [label,line,desc]=[
+ ['Our first summer by the sea','I can still hear your laughter.','Parents hugging their laughing son by the sea'],
+ ['Golden anniversary','I am still dancing with you.','Newlyweds dancing outside the church'],
+ ['Our favourite walk','One more time, right?','A Malinois runs through a meadow carrying a stick'],
+ ['Our first kiss','Let it rain forever.','A couple kissing under an umbrella']
+ ][i]
+ document.querySelectorAll('.memory').forEach((el,j)=>{
+ el.classList.toggle('on',j===i)
+ if(local){el.classList.add('mine');el.firstChild.src=document.body.dataset.photo}
+ el.firstChild.alt=i===j?desc:''
+ })
+ $('.kicker').textContent=local?'Your framed photo':label
+ $('h1').textContent=local?items[i][0]:line
+}
+const lines=['To all our summers.','I would choose you again.','To my most loyal friend.','Remember that rain?']
+const finishes=$('#finish'),note=$('textarea'),jump=q=>$(q).scrollIntoView()
+items.forEach(([name,who],i)=>{
+ finishes.add(new Option(name,i))
+ const pos=(i%2*100)+'% '+(i>1?100:0)+'%'
+ $('#products').insertAdjacentHTML('beforeend','<button><span style="background-position:'+pos+'"></span><strong>'+name+'</strong>'+who+'　↗</button>')
+ $('#products').lastChild.onclick=()=>choose(i)
+ $('#quotes').insertAdjacentHTML('beforeend','<button style="background-position:'+pos+'">'+lines[i]+'</button>')
+ $('#quotes').lastChild.onclick=()=>{note.value=lines[i];choose(i)}
+})
+const lifeNotes=[
+ 'I loved you even then.',
+ 'Our first embrace.',
+ 'You made me fly, Dad!',
+ 'Five candles, one wish.',
+ 'The first school bell.',
+ 'We did it, Mum!',
+ 'You can let go now, Dad!',
+ 'Happy birthday, Grandma!'
+]
+lifeNotes.forEach((text,i)=>{
+ const card=document.createElement('button')
+ const pos=[.6,50,99.4]
+ card.type='button'
+ card.textContent=text
+ card.style.backgroundPosition='center, '+pos[i%3]+'% '+pos[Math.floor(i/3)]+'%'
+ card.onclick=()=>{note.value=text;choose(+finishes.value)}
+ $('#quotes').append(card)
+})
+function syncShop(i){
+ finishes.value=i
+ const fan=$('#preview')
+ if(!fan.childElementCount){
+  items.forEach(([name],index)=>{
+   const button=document.createElement('button')
+   button.type='button'
+   button.setAttribute('aria-label',name)
+   button.title=name
+   const svg=cards[index].firstChild.cloneNode(true)
+   svg.querySelector('defs').remove()
+   button.append(svg)
+   button.onclick=()=>syncShop(index)
+   fan.append(button)
+  })
+ }
+ Array.from(fan.children).forEach((button,index)=>{
+  button.setAttribute('aria-pressed',index===i)
+ })
+ $('#reset').hidden=!local
+ $('#sample em').textContent=note.value
+}
+function choose(i){syncShop(i);jump('#order')}
+function layout(){
+ $('#headline').textContent=['','Who do you want to keep close?','Four frames for the family album.','Choose your frame.','See how colour changes a portrait.','A gift for two. A memory for life.'][v]
+ const order=['','range gift past craft','past range gift craft','range craft past gift','craft range past gift','gift range past craft'][v].split(' ')
+ order.forEach(q=>$('#shop').insertBefore($('#'+q),$('#order')))
+}
+picker.addEventListener('change',layout)
+layout();syncShop(Math.max(active,0))
+$('#scroll').onclick=()=>jump('#layers')
+$('#caption').onclick=()=>choose(active)
+$('header .cta').onclick=()=>syncShop(active)
+finishes.onchange=()=>syncShop(+finishes.value)
+note.oninput=()=>$('#sample em').textContent=note.value
+$('#restore').onclick=()=>$('#prep').selectedIndex=1
+$('input').addEventListener('change',()=>syncShop(+finishes.value))
+$('#reset').onclick=()=>{
+ URL.revokeObjectURL(document.body.dataset.photo);local=false;$('input').value=''
+ document.querySelectorAll('.personal').forEach(el=>el.removeAttribute('href'))
+ design(v);syncShop(+finishes.value)
+}
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ let d=$('dialog'),msg=['MEMORIAL — Enquiry',items[+finishes.value][0],$('#size').value,$('#prep').value,note.value,'Please confirm the price, dimensions and lead time.'].filter(Boolean).join('\n')
+ d.innerHTML='<h2>Your enquiry</h2><p style="white-space:pre-line;overflow-wrap:anywhere"></p>This is a draft. Nothing has been sent. Attach your photo separately when you send it.<br><a class="cta" download="Memorial.txt">Save text ↓</a> <button>Back</button>'
+ d.querySelector('p').textContent=msg;d.querySelector('a').href='data:text/plain;charset=utf-8,'+encodeURIComponent(msg)
+ d.querySelector('button').onclick=()=>d.close();d.showModal()
+}
+
+const archive=$('#past'),scene=$('.archiveScene')
+const beats=[...scene.querySelectorAll('small,h2,p,a')]
+const clampArchive=x=>Math.max(0,Math.min(1,x))
+let placePrints
+function revealArchive(){
+ const y=archive.getBoundingClientRect().top
+ const still=reduced.matches||v!==2
+ const distance=scene.parentElement.offsetHeight-scene.offsetHeight
+ const travel=still||distance<=0?1:clampArchive((innerHeight*.44-y)/(distance*.92+innerHeight*.44))
+ placePrints?.(travel)
+ beats.forEach((el,i)=>{
+  const t=still?1:clampArchive((innerHeight*.73-y-i*innerHeight*.115)/(innerHeight*.33))
+  el.style.opacity=t
+  el.style.transform='translateY('+32*(1-t)+'px)'
+  if(el.id==='restore')el.style.pointerEvents=t<.1?'none':''
+ })
+}
+let paintPending=false
+function queueArchive(){
+ if(paintPending)return
+ paintPending=true
+ requestAnimationFrame(()=>{paintPending=false;revealArchive()})
+}
+addEventListener('scroll',queueArchive,{passive:true})
+addEventListener('resize',queueArchive)
+picker.addEventListener('change',queueArchive)
+reduced.addEventListener('change',queueArchive)
+document.fonts.ready.then(queueArchive)
+revealArchive()
+
+;(()=>{
+ const group=document.querySelector('#past .album')
+ const labels=['Outside the church','A kiss in the rain','Dog in a field','Together through the years','In love','Wedding day','Family by the sea']
+ const moments=['Expecting a baby','A first kiss from Mum','Dad tossing me in the air','Fifth birthday','First day of school','Graduation','First bicycle','Grandma’s birthday','Three generations together']
+ moments.forEach((name,n)=>{
+  const photo=document.createElement('i')
+  photo.className='life'
+  photo.style.backgroundPosition=[0.6,50,99.4][n%3]+'% '+[0.6,50,99.4][Math.floor(n/3)]+'%'
+  group.append(photo)
+  labels.push(name)
+ })
+ const order=[1,0,5,7,8,9,10,13,11,2,12,4,6,14,3,15]
+ order.forEach((index,pos)=>{
+  const photo=group.children[index],x=pos%4,y=Math.floor(pos/4)
+  photo.style.left=(x*25-1.5)+'%'
+  photo.style.top=(y*25-1.5)+'%'
+  photo.style.rotate=[-7,4,-3,6,4,-5,6,-3,-5,6,-4,5,5,-4,6,-5][pos]+'deg'
+  photo.style.transformOrigin=(x*33)+'% '+(y*33)+'%'
+ })
+ let current
+ function show(photo){
+  current?.classList.remove('inFront')
+  current=photo
+  current?.classList.add('inFront')
+ }
+ Array.from(group.children).forEach((photo,i)=>{
+  photo.tabIndex=0
+  photo.setAttribute('role','button')
+  photo.setAttribute('aria-label',labels[i])
+  photo.onpointermove=e=>{if(e.pointerType==='mouse'&&current!==photo)show(photo)}
+  photo.onpointerleave=e=>{if(e.pointerType==='mouse'&&current===photo)show(null)}
+  photo.onclick=e=>{if(e.pointerType!=='mouse')show(current===photo?null:photo)}
+  photo.onfocus=()=>{if(photo.matches(':focus-visible'))show(photo)}
+  photo.onblur=()=>{if(current===photo)show(null)}
+  photo.onkeydown=e=>{
+   if(e.key==='Escape')show(null)
+   if(e.key==='Enter'||e.key===' '){e.preventDefault();show(current===photo?null:photo)}
+  }
+ })
+ const prints=order.map(index=>group.children[index])
+ placePrints=progress=>{
+  prints.forEach((photo,i)=>{
+   const t=clampArchive(progress*prints.length-i)
+   if(photo.lastProgress===t)return
+   photo.lastProgress=t
+   if(t<1&&current===photo)show(null)
+   photo.inert=t<1
+   photo.classList.toggle('landing',t>0&&t<1)
+   photo.style.opacity=Math.min(1,t*3)
+   const k=(1-t)**2
+   photo.style.setProperty('--drop',4+k*38+'px')
+   photo.style.transform=t===1?'':`perspective(850px) translate3d(${(i%2?40:-40)*k}%,${-62*k}%,${165*k}px) rotateX(${-39*k}deg) rotateZ(${(i%2?21:-21)*k}deg)`
+  })
+ }
+ revealArchive()
+ document.addEventListener('pointerdown',e=>{if(current&&!group.contains(e.target))show(null)})
+})()
