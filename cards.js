@@ -45,14 +45,15 @@ extra.forEach(text=>{
 })
 const pairs=["memory-0","memory-1","memory-2","memory-3","memory-4","memory-5","couples-hd","memory-6"]
 const cards=[...gallery.children]
-let open
+let open=null
 function flip(card){
- if(open)open.classList.remove('turned')
+ if(open){open.classList.remove('turned');open.setAttribute('aria-expanded','false')}
  open=card
- if(card)card.classList.add('turned')
+ if(card){card.classList.add('turned');card.setAttribute('aria-expanded','true')}
+ schedule()
 }
 cards.forEach((button,i)=>{
- const use=()=>{note.value=i===4?(bg?'Здравей, татко!':'Hello, Daddy!'):caption;choose(i<4?i:+finishes.value)}
+ const use=()=>{note.value=i===4?(bg?'Здравей, татко!':'Hello, Daddy!'):caption;choose(+finishes.value)}
  const caption=button.textContent
  const front=document.createElement('span'),back=document.createElement('span')
  front.className='photoSide'
@@ -62,18 +63,107 @@ cards.forEach((button,i)=>{
  photo.alt=""
  photo.loading="lazy"
  photo.decoding="async"
- photo.src=pairs[Math.floor(i/2)]+".webp"
+ const pair=pairs[Math.floor(i/2)]
+ photo.src=(pair==='couples-hd'?'':previewDirectory)+pair+'.webp'
  photo.style.objectPosition=i%2?"right":"left"
  front.prepend(photo)
  back.innerHTML='<span>'+slogans[i]+'</span><u>'+(bg?'Поръчай портрет':'Order a portrait')+' ↗</u>'
  button.replaceChildren(front,back)
  button.className='keepsake'
+ button.setAttribute('aria-expanded','false')
  button.type='button'
- button.onpointerenter=e=>{if(e.pointerType==='mouse')flip(button)}
+ button.onpointermove=e=>{if(!busy&&e.pointerType==='mouse'&&open!==button)flip(button)}
  button.onpointerleave=e=>{if(e.pointerType==='mouse'&&open===button)flip(null)}
- button.onclick=()=>{if(open!==button)return flip(button);flip(null);use()}
+ button.onclick=()=>{if(busy)return;if(open!==button)return flip(button);flip(null);use()}
  button.onkeydown=e=>{if(e.key==='Escape')flip(null)}
  button.onblur=()=>{if(open===button)flip(null)}
 })
-document.addEventListener('pointerdown',e=>{if(open&&!open.contains(e.target))flip(null)})
+document.addEventListener('click',e=>{if(open&&!open.contains(e.target))flip(null)})
+const controls=document.createElement('div')
+controls.className='giftControls'
+controls.innerHTML='<button type="button" aria-label="'+(bg?'Предишен ред':'Previous row')+'">←</button><button type="button"></button><button type="button" aria-label="'+(bg?'Следващ ред':'Next row')+'">→</button>'
+gallery.after(controls)
+const [prev,pause,next]=controls.children
+let visible=false,paused=reduced.matches,timer,start=0,busy=false
+let expanded=false
+const more=document.createElement('button')
+more.type='button'
+more.className='allGifts'
+more.setAttribute('aria-controls','quotes')
+controls.append(more)
+function labelMore(){
+ more.setAttribute('aria-expanded',String(expanded))
+ more.textContent=expanded?(bg?'Покажи по-малко ↑':'Show less ↑'):(bg?'Виж всички ':'View all ')+cards.length+' ↗'
+}
+labelMore()
+more.onclick=()=>{
+ expanded=!expanded
+ flip(null)
+ labelMore()
+ gallery.classList.toggle('allCards',expanded)
+ for(const b of [prev,pause,next])b.hidden=expanded
+ cards.forEach((card,i)=>{
+  card.hidden=!expanded
+  card.style.removeProperty('grid-area')
+  card.style.setProperty('--delay',i*40+'ms')
+ })
+ if(!expanded)position(row(start))
+ document.getElementById('gift').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
+}
+function schedule(){
+ clearTimeout(timer)
+ pause.textContent=paused?(bg?'Пусни':'Play'):(bg?'Пауза':'Pause')
+ if(!expanded&&visible&&!paused&&!open&&!document.hidden&&!gallery.matches(':focus-visible')&&!gallery.querySelector(':focus-visible')){
+  timer=setTimeout(()=>move(3),2500)
+ }
+}
+function row(n){return [0,1,2].map(j=>cards[(n+j)%cards.length])}
+function position(list){
+ list.forEach((card,j)=>{
+  card.hidden=false
+  card.style.gridArea='1 / '+(j+1)
+  card.style.transformOrigin=['left','center','right'][j]+' center'
+  card.style.setProperty('--anchor',['left','center','right'][j])
+ })
+}
+function move(step){
+ if(busy||expanded)return
+ flip(null)
+ const old=row(start)
+ start=(start+step+cards.length)%cards.length
+ const incoming=row(start)
+ position(incoming)
+ const finish=()=>{
+  old.forEach(card=>card.hidden=true)
+  gallery.classList.remove('dropping')
+  busy=false;more.disabled=false
+ }
+ if(reduced.matches||!gallery.animate){finish();return}
+ busy=true;more.disabled=true
+ gallery.classList.add('dropping')
+ const duration=420
+ const effects=[...old,...incoming].map((card,i)=>{
+  const y=i<3?[0,117]:[-117,0]
+  return card.animate(y.map(v=>({transform:'translate3d(0,'+v+'%,0)',opacity:v?0:1})),{duration,easing:'cubic-bezier(.44,.02,.22,1)',fill:'both'})
+ })
+ Promise.allSettled(effects.map(a=>a.finished)).then(()=>{
+  finish()
+  effects.forEach(a=>a.cancel())
+ })
+}
+cards.forEach(card=>card.hidden=true)
+position(row(0))
+prev.onclick=()=>move(-3)
+next.onclick=()=>move(3)
+pause.onclick=()=>{paused=!paused;schedule()}
+gallery.addEventListener('focusin',schedule)
+gallery.addEventListener('focusout',()=>queueMicrotask(schedule))
+document.addEventListener('visibilitychange',schedule)
+reduced.addEventListener('change',()=>{paused=reduced.matches;schedule()})
+new IntersectionObserver(([entry])=>{
+ visible=entry.isIntersecting
+ if(!visible&&open)flip(null)
+ else schedule()
+}).observe(gallery)
+schedule()
 })()

@@ -1,57 +1,78 @@
 (()=>{
 const craft=document.querySelector('#craft'),reel=craft.querySelector('.reel'),track=craft.querySelector('.track'),copy=craft.querySelector('.chapters')
 const steps=[
- ['Леене','Отливаме рамката','Бялата смес за технически камък запълва целия силиконов калъп. Виждаш гърба на отливката. Отдолу се оформят релефът и гладкият овал за снимката.',0],
- ['Отливка','Освобождаваме релефа','Когато камъкът се втвърди, внимателно отлепваме силикона от орнаментите. Заглаждаме ръбовете и почистваме плоското поле за снимката.',0,true],
- ['UV печат','От снимка до портрет','Кадрираме снимката така, че и трите лица да се поберат в овала. Принтерът нанася мастилото направо върху камъка. UV светлината го втвърдява.',1],
- ['Смола','Само в овала','Наливаме прозрачна епоксидна смола върху портрета. Следим как се разстила до вътрешния кант, за да останат релефните перли открити.',2],
- ['Полиране','Блясък на ръка','Изчакваме смолата да се втвърди напълно. Полираме овала на ръка и оглеждаме отражението под различни ъгли за неравности.',1,true],
- ['Портрет','Подарък за поколения','За този портрет са нужни 3–5 дни ръчна изработка. И отливката, и прозрачният слой имат нужда от време, преди да ги обработим.',3]]
+ ['Леене','Отливаме рамката','Отливаме всяка рамка в професионална силиконова форма, изработена по най-нова технология. Бялата смес за технически камък запълва и най-фините вдлъбнатини. Така получаваме изключително детайлен отпечатък на всяко листенце и всяка извивка около гладкия овал за снимката.'],
+ ['Отливка','Освобождаваме релефа','Когато камъкът се втвърди, внимателно отлепваме силикона от орнаментите. Заглаждаме ръбовете и почистваме плоското поле за снимката.'],
+ ['UV печат','От снимка до портрет','Кадрираме снимката така, че и трите лица да се поберат в овала. Принтерът нанася мастилото направо върху камъка. UV светлината го втвърдява.'],
+ ['Смола','Само в овала','Наливаме прозрачна епоксидна смола върху портрета. Следим как се разстила до вътрешния кант, за да останат релефните перли открити.'],
+ ['Полиране','Блясък на ръка','Изчакваме смолата да се втвърди напълно. Полираме овала на ръка и оглеждаме отражението под различни ъгли за неравности.'],
+ ['Портрет','Подарък за поколения','За този портрет са нужни 3–5 дни ръчна изработка. И отливката, и прозрачният слой имат нужда от време, преди да ги обработим.']]
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-let active=-1,pending=false
-const scenes=steps.map(([name,title,body,id,pair],i)=>{
+let active=-1,pending=false,previous=-1
+const scenes=steps.map(([name,title,body],i)=>{
  const num='0'+(i+1),layer=document.createElement('div'),page=document.createElement('div'),btn=document.createElement('button')
  layer.className='shot'
  const photo=document.createElement('div')
  photo.className='benchPhoto'
- photo.style.backgroundImage=pair?'url(hand-finish.png)':'url(casting.png)'
- photo.style.backgroundSize=pair?'200% 100%':'200% 200%'
- photo.style.backgroundPosition=(id%2*100)+'% '+(id>1?100:0)+'%'
- if(i===0)photo.style.background="url(stone-cast.png) center / cover no-repeat"
- if(i===5)photo.style.background="url(portrait-final.png) center / contain no-repeat"
- if(i===1)photo.style.background="url(white-mold.png) 100% 0 / 200% 100% no-repeat"
+ if(i>0&&i<5)photo.style.backgroundPosition=((i-1)%2*100)+'% '+(i>2?100:0)+'%'
+ if(i===5)photo.innerHTML=portraitArt(0,false)
  layer.append(photo)
  reel.append(layer)
  page.innerHTML='<small>'+num+' / 06　 ·　'+name+'</small><h2>'+title+'</h2><p>'+body+'</p>'+(i===5?'<a href="#order">Избери своя снимка　↗</a>':'')
  copy.append(page)
  btn.innerHTML='<b>'+num+'</b><span>'+name+'</span>'
- btn.ariaLabel=name
- btn.onclick=()=>scrollTo({top:scrollY+craft.getBoundingClientRect().top+(i+.08)*distance()/6,behavior:reduced.matches?'instant':'smooth'})
+ btn.setAttribute('aria-label',name)
+ btn.onclick=()=>{
+  const box=craft.getBoundingClientRect()
+  scrollTo({top:scrollY+box.top+(i+.15)*distance(box)/steps.length,behavior:reduced.matches?'instant':'smooth'})
+ }
  track.append(btn)
  return {layer,photo,page,btn}
 })
-function distance(){return craft.offsetHeight-reel.parentElement.offsetHeight}
+// Start fetching the workshop photos well before the first scroll frame.
+// draw() also enables them immediately for a deep link or keyboard jump.
+const preload=new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting)return
+ reel.classList.add('ready')
+ preload.unobserve(craft)
+},{rootMargin:'1500px 0px'})
+preload.observe(craft)
+const bench=reel.parentElement
+function distance(box){return Math.max(1,box.height-bench.offsetHeight)}
 function draw(){
  pending=false
  const box=craft.getBoundingClientRect()
- if(box.top>innerHeight*1.6||box.bottom<0)return
- const x=Math.min(5.999,Math.max(0,-box.top/distance()*6)),i=Math.floor(x),t=x-i
- if(i!==active){
- active=i
- scenes.forEach(({layer,page,btn},k)=>{
- layer.classList.toggle('lit',i===k);page.classList.toggle('lit',i===k);btn.setAttribute('aria-current',i===k)
- })
+ if(box.top>innerHeight+180||box.bottom<0)return
+ const x=Math.min(scenes.length,Math.max(0,-box.top/distance(box)*scenes.length))
+ const i=Math.min(scenes.length-1,Math.floor(x))
+ const t=reduced.matches?1:x-i
+ const changed=i!==active
+ if(!changed&&t===previous)return
+ previous=t
+ if(changed){
+  if(active===-1)reel.classList.add('ready')
+  scenes.forEach(({layer,page,btn},k)=>{
+   if(active===-1||k===active||k===i){
+    layer.classList.toggle('lit',i===k)
+    page.classList.toggle('lit',i===k)
+    btn.setAttribute('aria-current',i===k)
+   }
+   if(k!==i)btn.style.setProperty('--fill',k<i?1:0)
+  })
+  active=i
  }
- scenes.forEach(({btn},k)=>btn.style.setProperty('--fill',(k<i?100:k>i?0:Math.min(100,8+t*105))+'%'))
- if(!reduced.matches){
-  const progress=t*t*(3-2*t)
-  const zoom=i===5?1.015-.015*progress:1.04+.12*progress
-  scenes[i].photo.style.transform='scale('+zoom+') rotate('+((i%2?-1:1)*(progress-.5)*(i===5?0:3))+'deg)'
- }
+ const {btn,photo}=scenes[i]
+ btn.style.setProperty('--fill',Math.min(1,.08+t*1.05))
+ if(reduced.matches){photo.style.removeProperty('transform');return}
+ const progress=t*t*(3-2*t)
+ const zoom=i===5?1.015-.015*progress:1.04+.12*progress
+ photo.style.transform='scale('+zoom+') rotate('+((i%2?-1:1)*(progress-.5)*(i===5?0:3))+'deg)'
 }
 function update(){if(!pending){pending=true;requestAnimationFrame(draw)}}
-addEventListener('scroll',update,{passive:true});addEventListener('resize',update);addEventListener('load',update);draw()
+watchScene(craft,update)
+new ResizeObserver(update).observe(bench)
+reduced.addEventListener('change',()=>{previous=-1;update()})
+addEventListener('resize',update)
+addEventListener('load',update)
+draw()
 })()
-if(location.hash==='#craft')addEventListener('load',()=>{
- document.querySelector('#craft').scrollIntoView({behavior:'instant'})
-},{once:true})

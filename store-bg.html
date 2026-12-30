@@ -1,6 +1,6 @@
-<!doctype html><html lang="bg"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Memorial · Четири портрета</title><link rel=icon href="data:,">
+<!doctype html><html lang="bg"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="archive-prints.webp" fetchpriority="high"><link rel="preload" as="font" href="title.woff2" type="font/woff2" crossorigin><link rel="preload" as="image" media="(max-width:760px)" href="compact/ivory.webp"><link rel="preload" as="image" media="(min-width:761px)" href="ivory.webp"><link rel="preload" as="image" href="layer-family.webp"><title>Memorial · Четири портрета</title><link rel=icon href="data:,">
 <style>
-@font-face{font-family:Book;src:url(title.ttf)}*{box-sizing:border-box}
+@font-face{font-family:Book;src:url(title.woff2) format('woff2');font-display:swap}*{box-sizing:border-box}
 body{margin:0;color:#33281f;background:#f8f2e7;font:15px Arial,sans-serif}
 main{height:400vh}article{position:sticky;top:0;overflow:hidden;height:100dvh;min-height:530px;background:radial-gradient(ellipse at 50% 45%,#fffdf7 12%,transparent 66%),linear-gradient(112deg,#ddc6a9,#f7eddc 32%,#f8f2e7 65%,#ddc2a1);isolation:isolate}
 #tint,.rays{position:absolute;inset:-20%;pointer-events:none;z-index:-1}
@@ -12,7 +12,7 @@ header{border-bottom:1px solid #6c4a2929}button,label{border:0;background:none;c
 button:hover,label:hover{color:#874b1d}button:focus-visible,label:focus-within{outline:2px solid #875a2f;outline-offset:3px}
 .brand{font:clamp(21px,2.1vw,36px) Book,serif;letter-spacing:.13em;gap:10px}.brand svg{height:39px}
 nav{gap:2vw}label{background:#342c24;color:#fff4df;padding:0 22px;border-radius:33px;box-shadow:inset 0 0 0 3px #342c24,inset 0 0 0 4px #bda06a77;position:relative;overflow:hidden}
-label:hover{color:white;background:#66452a;transform:translateY(-2px)}input{position:absolute;opacity:0;width:1px}
+label:hover{color:white;background:#66452a;transform:translateY(-2px)}input[type=file]{position:absolute;opacity:0;width:1px}
 .intro{position:absolute;top:13%;width:100%;flex-direction:column;text-align:center;pointer-events:none}
 .kicker{font:11px Arial;letter-spacing:.23em;text-transform:uppercase;color:#835931;display:flex;align-items:center;gap:15px}
 .kicker:before,.kicker:after{content:'';width:38px;height:1px;background:#ae8356}
@@ -33,10 +33,10 @@ footer{position:absolute;left:0;right:0;bottom:0;border-top:1px solid #6c4a2929;
 dialog{background:#fbf6eb;color:#322517;border:1px solid #a9885d;padding:30px;border-radius:18px;width:min(460px,90vw);line-height:1.6}dialog::backdrop{background:#24180eb0;backdrop-filter:blur(6px)}dialog h2{font:36px Book;margin:0}dialog button{border-bottom:1px solid}
 @media(max-width:760px){header{height:9%}nav{display:none}.brand{font-size:18px;gap:5px}.brand svg{height:29px}label{font-size:12px;padding:0 14px;min-height:38px}.intro{top:14%}.kicker{font-size:9px;letter-spacing:.16em}h1{font-size:min(11vw,6.6vh);max-width:90%;line-height:.96}.item{width:min(68vw,36vh);top:54%}#controls{gap:12px;top:80%}#orbit{top:68%;width:122%}footer{height:10%;font-size:11px}#caption{top:-5vh;font-size:21px}#swatches button{width:39px}.arrow{width:44px;height:44px}#scroll{font-size:11px}#line{width:15vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-html{scroll-snap-type:y mandatory}.snap{position:absolute;height:1px;scroll-snap-align:start}.snap:nth-child(2){top:100vh}.snap:nth-child(3){top:200vh}.snap:nth-child(4){top:300vh}@media(max-height:700px){#caption{font-size:18px}header{font-size:12px}} </style><link rel="stylesheet" href="atelier.css?silverFade">
-<link rel="stylesheet" href="show.css?archive"><link rel="stylesheet" href="store.css?magicGold"><link rel="stylesheet" href="layers.css?graphite"><link rel="stylesheet" href="relief.css"><main id="home"><div class=snap></div><div class=snap></div><div class=snap></div><div class=snap></div><article><div id=tint></div><div class=rays></div>
-<header><div class=brand><svg viewBox="0 0 30 38" fill="none" stroke="#906237"><ellipse cx="15" cy="19" rx="13" ry="17"/><ellipse cx="15" cy="19" rx="11" ry="15"/><path d="M7 25h5m-3 0V13l6 10 6-10v12m-3 0h5"/></svg>MEMORIAL</div>
-<nav><select aria-label="Визия"><option>01　Съзвездие</option><option>02　Семеен архив</option><option>03　Галерия</option><option>04　Под лупа</option><option>05　Премиера</option></select><a href="#range">Рамки</a><a href="#craft">Изработка</a><a href="#past">Стара снимка</a><a href="#faq">Въпроси</a></nav>
+@media(max-height:700px){#caption{font-size:18px}header{font-size:12px}} </style><link rel="stylesheet" href="atelier.css?speed45">
+<link rel="stylesheet" href="show.css?speed45"><link rel="stylesheet" href="archive33.css?speed45"><link rel="stylesheet" href="layers.css?gold48"><link rel="stylesheet" href="relief.css?speed45"><link rel="stylesheet" href="forms.css?mobile46"><link rel="stylesheet" href="print-finish.css?speed45"><link rel="stylesheet" href="choices.css?speed45"><link rel="stylesheet" href="photo-studio.css?studio47"><link rel="stylesheet" href="room-previews.css?mobile46"><link rel="stylesheet" href="footer.css?speed45"><main id="home"><article><div id=tint></div><div class=rays></div>
+<header><div class=brand><svg viewBox="3 3.8 24 30.4" fill="none" stroke="#906237"><path stroke-width="1.45" d="M15 19C12 15.8 11 15 9.3 15a4 4 0 0 0 0 8C13 23 17 15 20.7 15a4 4 0 0 1 0 8C19 23 18 22.2 15 19Z"/></svg>MEMORIAL</div>
+<nav><select aria-label="Визия"><option>01　Съзвездие</option><option>02　Семеен архив</option><option>03　Галерия</option><option>04　Под лупа</option><option>05　Премиера</option></select><a href="#forms">Форми</a><a href="#craft">Изработка</a><a href="#past">Стара снимка</a><a href="#faq">Въпроси</a></nav>
 <a class="cta" href="#order">Създай портрет　↗</a></header>
 <div class=intro><div class=kicker>Ръчно изработени портрети</div><h1></h1></div>
 <p class="legacy">Дай <strong>бъдеще</strong> на своите<br>незабравими моменти.</p><div id=set></div><div id=orbit></div><div id=stage role=group aria-label="Четири рамки"></div>
@@ -55,7 +55,7 @@ html{scroll-snap-type:y mandatory}.snap{position:absolute;height:1px;scroll-snap
 <p>Избери стара снимка, която ти е скъпа.</p>
 <p>Снимай я на дневна светлина <strong>без светкавица</strong>. Нека се виждат и четирите ъгъла.</p>
 <p>Изпрати ни снимката по имейл в оригиналния ѝ размер.</p>
-<p><b>Ние вършим магията.</b>Ретушираме снимката, отпечатваме портрета в овала и го покриваме с прозрачна епоксидна смола.</p>
+<p><b>Ние вършим магията.</b>Ретушираме снимката, отпечатваме портрета върху избраната форма и го покриваме с прозрачна епоксидна смола.</p>
 <a class="cta" href="#order" id="restore">Подготви запитване　↗</a></div></div>
 </div>
 <div id="heirloom">
@@ -90,10 +90,11 @@ html{scroll-snap-type:y mandatory}.snap{position:absolute;height:1px;scroll-snap
 </section>
 <section id="faq"><small>Преди да избереш</small><h2>Чести въпроси</h2>
 <details><summary>Мога ли да избера друг цвят за портрета?</summary>Да. Всяка снимка може да се комбинира с всяко от четирите покрития. Изпробвай ги в прегледа.</details>
-<details><summary>Как да избера размер?</summary>За нощно шкафче разгледай малкия вариант. За семеен портрет с няколко лица препоръчваме големия. Посочи къде ще поставиш рамката, ако се колебаеш.</details>
+<details><summary>Как да избера размер?</summary>Рамката е в един размер и четири цвята. Овалът се предлага в пет размера от 9 × 12 до 15 × 20 см, а правоъгълникът в девет от 9 × 12 до 40 × 60 см.</details>
 <details><summary>Може ли да запазим черно-бялата снимка?</summary>Да. Можем да запазим оригиналните тонове при ретуш. Отбележи желанието си в запитването.</details>
 <details><summary>Как да се грижа за портрета?</summary>Използвай мека микрофибърна кърпа. Избягвай абразиви, разтворители и продължителна пряка слънчева светлина.</details>
 </section>
-<div class="end"><a href="#home">MEMORIAL　↑</a><a href="#order">Създай портрет　↗</a></div></div>
+</div>
+<footer id="siteFooter"><a href="#home">MEMORIAL　↑</a><a href="#order">Създай портрет　↗</a></footer>
 <dialog id="handwork" aria-labelledby="handTitle"><form method="dialog"><button aria-label="Затвори">×</button></form><small>Ръчна изработка</small><h2 id="handTitle">Защо са нужни 3–5 дни?</h2><p>Предвиди поне 3 дни за изработка. Обичайно са нужни 3–5 дни, защото и камъкът, и смолата трябва да се втвърдят, преди да ги обработим на ръка.</p><div></div><strong>Един миг от твоя живот. Подарък за поколения.</strong></dialog>
-<script src="store.js?motion"></script><script src="atelier.js?portraitHQ"></script><script src="layers.js?wax"></script><script src="relief.js"></script><script src="language.js"></script><script src="cards.js?albumhd"></script></html>
+<script defer src="print-finish.js?speed45"></script><script defer src="casting-profile.js?gold48"></script><script defer src="archive33.js?mobile46"></script><script defer src="atelier.js?speed45"></script><script defer src="layers.js?speed45"></script><script defer src="relief.js?speed45"></script><script defer src="language.js?speed45"></script><script defer src="room-previews.js?speed45"></script><script defer src="photo-studio.js?studio47"></script><script defer src="forms.js?speed45"></script><script defer src="cards.js?speed45"></script><script defer src="footer.js?speed45"></script></html>

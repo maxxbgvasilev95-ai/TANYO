@@ -1,4 +1,4 @@
-@font-face{font-family:Ink;src:url(pen.ttf)}
+@font-face{font-family:Ink;src:url(pen.woff2) format('woff2');font-display:swap}
 select{font:inherit;color:inherit;background:transparent;border:1px solid #aa926677;padding:9px 12px;border-radius:22px;cursor:pointer}option{color:#26231e;background:#fff9ed}
 #tint{opacity:.09}.dark{color:#fff3dd}.dark :is(header,footer,.arrow){border-color:#e4c18555}.dark .kicker,.dark button:hover{color:#f7d598}.dark .brand svg{stroke:#f6cb84}.dark label{background:linear-gradient(120deg,#ffedc8,#deae69);color:#322211;box-shadow:none}.dark #line div{background:#ffdeaa}.dark #swatches i{outline-color:#ecc57d}.dark .arrow:hover{background:#fff2}
 #set{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
@@ -10,7 +10,8 @@ select{font:inherit;color:inherit;background:transparent;border:1px solid #aa926
 .v1 #orbit{top:60%;height:34%;border-color:#f6ca7e99;box-shadow:0 0 20px #ffae4726,inset 0 0 18px #ffa93723;rotate:-6deg;transform-origin:0 0}
 .v1 #orbit:before,.v1 #orbit:after{content:'';position:absolute;inset:0;border:1px solid #e8ba6e55;border-radius:50%;rotate:12deg}
 .v1 #orbit:after{rotate:6deg;inset:18% -5%;border-style:dashed}
-.v2 article{background:#f4ead7 url(wood.jpg) center/cover;background-blend-mode:screen}
+.v2 article{background:#f4ead7 url(wood.webp) center/cover;background-blend-mode:screen}
+@media(max-width:760px){.v2 article{background-image:url(compact/wood.webp)}}
 .print{position:absolute;inset:12% 58% 12% 3%;background:linear-gradient(#fff0 38%,#231405df),url(wedding.jpg) 45% center/cover;filter:sepia(.48);border:12px solid ivory;rotate:-3deg;box-shadow:0 8px 26px #48270044}
 .v2 #orbit,.v4 #orbit{display:none}
 .v3 article{background:linear-gradient(#062c2d,#19514a 73%,#092321 73%,#153a34)}

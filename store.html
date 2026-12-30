@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Memorial · Four portraits</title><link rel=icon href="data:,">
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="archive-prints.webp" fetchpriority="high"><link rel="preload" as="font" href="title.woff2" type="font/woff2" crossorigin><link rel="preload" as="image" media="(max-width:760px)" href="compact/ivory.webp"><link rel="preload" as="image" media="(min-width:761px)" href="ivory.webp"><link rel="preload" as="image" href="layer-family.webp"><title>Memorial · Four portraits</title><link rel=icon href="data:,">
 <style>
-@font-face{font-family:Book;src:url(title.ttf)}*{box-sizing:border-box}
+@font-face{font-family:Book;src:url(title.woff2) format('woff2');font-display:swap}*{box-sizing:border-box}
 body{margin:0;color:#33281f;background:#f8f2e7;font:15px Arial,sans-serif}
 main{height:400vh}article{position:sticky;top:0;overflow:hidden;height:100dvh;min-height:530px;background:radial-gradient(ellipse at 50% 45%,#fffdf7 12%,transparent 66%),linear-gradient(112deg,#ddc6a9,#f7eddc 32%,#f8f2e7 65%,#ddc2a1);isolation:isolate}
 #tint,.rays{position:absolute;inset:-20%;pointer-events:none;z-index:-1}
@@ -12,7 +12,7 @@ header{border-bottom:1px solid #6c4a2929}button,label{border:0;background:none;c
 button:hover,label:hover{color:#874b1d}button:focus-visible,label:focus-within{outline:2px solid #875a2f;outline-offset:3px}
 .brand{font:clamp(21px,2.1vw,36px) Book,serif;letter-spacing:.13em;gap:10px}.brand svg{height:39px}
 nav{gap:2vw}label{background:#342c24;color:#fff4df;padding:0 22px;border-radius:33px;box-shadow:inset 0 0 0 3px #342c24,inset 0 0 0 4px #bda06a77;position:relative;overflow:hidden}
-label:hover{color:white;background:#66452a;transform:translateY(-2px)}input{position:absolute;opacity:0;width:1px}
+label:hover{color:white;background:#66452a;transform:translateY(-2px)}input[type=file]{position:absolute;opacity:0;width:1px}
 .intro{position:absolute;top:13%;width:100%;flex-direction:column;text-align:center;pointer-events:none}
 .kicker{font:11px Arial;letter-spacing:.23em;text-transform:uppercase;color:#835931;display:flex;align-items:center;gap:15px}
 .kicker:before,.kicker:after{content:'';width:38px;height:1px;background:#ae8356}
@@ -33,10 +33,10 @@ footer{position:absolute;left:0;right:0;bottom:0;border-top:1px solid #6c4a2929;
 dialog{background:#fbf6eb;color:#322517;border:1px solid #a9885d;padding:30px;border-radius:18px;width:min(460px,90vw);line-height:1.6}dialog::backdrop{background:#24180eb0;backdrop-filter:blur(6px)}dialog h2{font:36px Book;margin:0}dialog button{border-bottom:1px solid}
 @media(max-width:760px){header{height:9%}nav{display:none}.brand{font-size:18px;gap:5px}.brand svg{height:29px}label{font-size:12px;padding:0 14px;min-height:38px}.intro{top:14%}.kicker{font-size:9px;letter-spacing:.16em}h1{font-size:min(11vw,6.6vh);max-width:90%;line-height:.96}.item{width:min(68vw,36vh);top:54%}#controls{gap:12px;top:80%}#orbit{top:68%;width:122%}footer{height:10%;font-size:11px}#caption{top:-5vh;font-size:21px}#swatches button{width:39px}.arrow{width:44px;height:44px}#scroll{font-size:11px}#line{width:15vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-html{scroll-snap-type:y mandatory}.snap{position:absolute;height:1px;scroll-snap-align:start}.snap:nth-child(2){top:100vh}.snap:nth-child(3){top:200vh}.snap:nth-child(4){top:300vh}@media(max-height:700px){#caption{font-size:18px}header{font-size:12px}} </style><link rel="stylesheet" href="atelier.css?silverFade">
-<link rel="stylesheet" href="show.css?archive"><link rel="stylesheet" href="store.css?magicGold"><link rel="stylesheet" href="layers.css?graphite"><link rel="stylesheet" href="relief.css"><main id="home"><div class=snap></div><div class=snap></div><div class=snap></div><div class=snap></div><article><div id=tint></div><div class=rays></div>
-<header><div class=brand><svg viewBox="0 0 30 38" fill="none" stroke="#906237"><ellipse cx="15" cy="19" rx="13" ry="17"/><ellipse cx="15" cy="19" rx="11" ry="15"/><path d="M7 25h5m-3 0V13l6 10 6-10v12m-3 0h5"/></svg>MEMORIAL</div>
-<nav><select aria-label="Design"><option>01　Constellation</option><option>02　Family archive</option><option>03　Gallery</option><option>04　Close-up</option><option>05　Premiere</option></select><a href="#range">Frames</a><a href="#craft">Our craft</a><a href="#past">Old photos</a><a href="#faq">FAQ</a></nav>
+@media(max-height:700px){#caption{font-size:18px}header{font-size:12px}} </style><link rel="stylesheet" href="atelier.css?speed45">
+<link rel="stylesheet" href="show.css?speed45"><link rel="stylesheet" href="archive33.css?speed45"><link rel="stylesheet" href="layers.css?gold48"><link rel="stylesheet" href="relief.css?speed45"><link rel="stylesheet" href="forms.css?mobile46"><link rel="stylesheet" href="print-finish.css?speed45"><link rel="stylesheet" href="choices.css?speed45"><link rel="stylesheet" href="photo-studio.css?studio47"><link rel="stylesheet" href="room-previews.css?mobile46"><link rel="stylesheet" href="footer.css?speed45"><main id="home"><article><div id=tint></div><div class=rays></div>
+<header><div class=brand><svg viewBox="3 3.8 24 30.4" fill="none" stroke="#906237"><path stroke-width="1.45" d="M15 19C12 15.8 11 15 9.3 15a4 4 0 0 0 0 8C13 23 17 15 20.7 15a4 4 0 0 1 0 8C19 23 18 22.2 15 19Z"/></svg>MEMORIAL</div>
+<nav><select aria-label="Design"><option>01　Constellation</option><option>02　Family archive</option><option>03　Gallery</option><option>04　Close-up</option><option>05　Premiere</option></select><a href="#forms">Shapes</a><a href="#craft">Our craft</a><a href="#past">Old photos</a><a href="#faq">FAQ</a></nav>
 <a class="cta" href="#order">Create a portrait　↗</a></header>
 <div class=intro><div class=kicker>Handcrafted portraits</div><h1></h1></div>
 <p class="legacy">Give your memories<br>a <strong>future</strong>.</p><div id=set></div><div id=orbit></div><div id=stage role=group aria-label="Four frames"></div>
@@ -55,7 +55,7 @@ html{scroll-snap-type:y mandatory}.snap{position:absolute;height:1px;scroll-snap
 <p>Choose an old photograph you treasure.</p>
 <p>Photograph it in daylight <strong>without flash</strong>. Keep all four corners in view.</p>
 <p>Email us the original full-size image.</p>
-<p><b>We work our magic.</b>We retouch your photo, print the portrait directly onto the oval and seal it with clear epoxy resin.</p>
+<p><b>We work our magic.</b>We retouch your photo, print the portrait directly onto your chosen shape and seal it with clear epoxy resin.</p>
 <a class="cta" href="#order" id="restore">Prepare an enquiry　↗</a></div></div>
 </div>
 <div id="heirloom">
@@ -90,10 +90,11 @@ html{scroll-snap-type:y mandatory}.snap{position:absolute;height:1px;scroll-snap
 </section>
 <section id="faq"><small>Before you choose</small><h2>Frequently asked questions</h2>
 <details><summary>Can I choose a different frame colour?</summary>Yes. You can pair any photo with any of our four finishes.</details>
-<details><summary>How do I choose a size?</summary>Try the smaller size for a bedside table. For a family portrait, a larger size gives each face more space.</details>
+<details><summary>How do I choose a size?</summary>The frame comes in one size and four finishes. Ovals come in five sizes from 9 × 12 to 15 × 20 cm and rectangles in nine sizes from 9 × 12 to 40 × 60 cm.</details>
 <details><summary>Can my photo stay black and white?</summary>Yes. We can preserve the original tones when we retouch your photo. Tell us what you would like to keep.</details>
 <details><summary>How do I care for my portrait?</summary>Use a soft microfibre cloth. Avoid abrasive cleaners and rough sponges.</details>
 </section>
-<div class="end"><a href="#home">MEMORIAL　↑</a><a href="#order">Create a portrait　↗</a></div></div>
+</div>
+<footer id="siteFooter"><a href="#home">MEMORIAL　↑</a><a href="#order">Create a portrait　↗</a></footer>
 <dialog id="handwork" aria-labelledby="handTitle"><form method="dialog"><button aria-label="Close">×</button></form><small>Handcrafted</small><h2 id="handTitle">Why does it take 3–5 days?</h2><p>Allow at least three days. We usually need 3–5 days because both the stone and the resin must set before we finish them by hand.</p><div></div><strong>One moment in your life. A gift for generations.</strong></dialog>
-<script src="en-store.js?motion"></script><script src="en-atelier.js?portraitHQ"></script><script src="en-layers.js?wax"></script><script src="relief.js"></script><script src="language.js"></script><script src="cards.js?albumhd"></script></html>
+<script defer src="print-finish.js?speed45"></script><script defer src="casting-profile.js?gold48"></script><script defer src="en-archive33.js?mobile46"></script><script defer src="en-atelier.js?speed45"></script><script defer src="en-layers.js?speed45"></script><script defer src="relief.js?speed45"></script><script defer src="language.js?speed45"></script><script defer src="room-previews.js?speed45"></script><script defer src="photo-studio.js?studio47"></script><script defer src="forms.js?speed45"></script><script defer src="cards.js?speed45"></script><script defer src="footer.js?speed45"></script></html>
