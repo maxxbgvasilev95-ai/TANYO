@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><link rel="preload" as="font" href="title.woff2" type="font/woff2" crossorigin><link rel="preload" as="image" href="compact/archive-prints.avif" type="image/avif" fetchpriority="high"><title>Memorial · Four portraits</title><link rel=icon href="data:,">
+<style>
+@font-face{font-family:Book;src:url(title.woff2) format('woff2');font-display:swap}*{box-sizing:border-box}
+body{margin:0;color:#33281f;background:#f8f2e7;font:15px Arial,sans-serif}
+main{height:400vh}article{position:sticky;top:0;overflow:hidden;height:100dvh;min-height:530px;background:radial-gradient(ellipse at 50% 45%,#fffdf7 12%,transparent 66%),linear-gradient(112deg,#ddc6a9,#f7eddc 32%,#f8f2e7 65%,#ddc2a1);isolation:isolate}
+#tint,.rays{position:absolute;inset:-20%;pointer-events:none;z-index:-1}
+.rays{background:linear-gradient(122deg,transparent 11%,#81552e32 12% 14%,transparent 15% 23%,#91623c25 24% 26%,transparent 27% 68%,#fff9 70% 76%,transparent 78% 79%,#fff9 80% 85%,transparent 86%);filter:blur(16px)}
+#tint{transition:background .8s;opacity:.38}
+header,footer,.row,nav,.brand,.intro{display:flex;align-items:center}
+header,footer{margin:0 4%;justify-content:space-between;height:10%;position:relative;z-index:5}
+header{border-bottom:1px solid #6c4a2929}button,label{border:0;background:none;color:inherit;font:inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:background .25s,transform .25s}
+button:hover,label:hover{color:#874b1d}button:focus-visible,label:focus-within{outline:2px solid #875a2f;outline-offset:3px}
+.brand{font:clamp(21px,2.1vw,36px) Book,serif;letter-spacing:.13em;gap:10px}.brand svg{height:39px}
+nav{gap:2vw}label{background:#342c24;color:#fff4df;padding:0 22px;border-radius:33px;box-shadow:inset 0 0 0 3px #342c24,inset 0 0 0 4px #bda06a77;position:relative;overflow:hidden}
+label:hover{color:white;background:#66452a;transform:translateY(-2px)}input[type=file]{position:absolute;opacity:0;width:1px}
+.intro{position:absolute;top:13%;width:100%;flex-direction:column;text-align:center;pointer-events:none}
+.kicker{font:11px Arial;letter-spacing:.23em;text-transform:uppercase;color:#835931;display:flex;align-items:center;gap:15px}
+.kicker:before,.kicker:after{content:'';width:38px;height:1px;background:#ae8356}
+h1{font:normal min(5.3vw,8.2vh) / 1 Book,Georgia;letter-spacing:-.043em;margin:1.6vh 0 0}
+#orbit{position:absolute;left:50%;top:70%;width:77%;height:19%;border-radius:50%;transform:translate(-50%,-50%);border:1px solid #a87d4a65;box-shadow:0 6px 0 -5px #fff9}
+#stage{position:absolute;inset:0;pointer-events:none;perspective:1600px;transform-style:preserve-3d}
+.item{position:absolute;left:50%;top:55%;width:min(33vw,39vh);aspect-ratio:4/5;padding:0;pointer-events:auto;transition:none;transform-origin:center;border-radius:45%;display:block}
+.item svg{position:absolute;top:-40%;left:-40%;width:180%;height:180%;transform:scale(.555556);overflow:visible;filter:drop-shadow(0 3px 1px #704a2666) drop-shadow(4px 11px 9px #61432140)}
+.item:after{content:'';position:absolute;inset:96% 5% -5%;background:radial-gradient(ellipse,#65462366,transparent 70%);filter:blur(4px);z-index:-1}
+.item:hover{color:inherit}
+#controls{position:absolute;top:85%;left:50%;transform:translate(-50%,-50%);gap:30px}
+.arrow{border:1px solid #997a5e88;border-radius:50%;width:46px;height:46px;font-size:23px}
+.arrow:hover{background:#fff8;transform:scale(1.05)}
+#swatches{gap:4px}#swatches button{width:45px;padding:0;border-radius:50%}#swatches i{width:29px;height:29px;background:radial-gradient(circle at 30% 20%,#fff9,transparent 35%),linear-gradient(125deg,#fff1,transparent 60%,#0004),var(--c);box-shadow:inset 0 0 0 1px #543a2d22,0 3px 6px #73562130;border-radius:50%}
+#swatches [aria-pressed=true] i{outline:1px solid #634226;outline-offset:5px}
+footer{position:absolute;left:0;right:0;bottom:0;border-top:1px solid #6c4a2929;font-size:13px}
+#caption{font:24px Book,serif;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}#counter{letter-spacing:2px}#line{width:9vw;height:1px;background:#ae8d6a77;margin:0 13px}#line div{height:2px;background:#835931;transform-origin:left}
+dialog{background:#fbf6eb;color:#322517;border:1px solid #a9885d;padding:30px;border-radius:18px;width:min(460px,90vw);line-height:1.6}dialog::backdrop{background:#24180eb0;backdrop-filter:blur(6px)}dialog h2{font:36px Book;margin:0}dialog button{border-bottom:1px solid}
+@media(max-width:760px){header{height:9%}nav{display:none}.brand{font-size:18px;gap:5px}.brand svg{height:29px}label{font-size:12px;padding:0 14px;min-height:38px}.intro{top:14%}.kicker{font-size:9px;letter-spacing:.16em}h1{font-size:min(11vw,6.6vh);max-width:90%;line-height:.96}.item{width:min(68vw,36vh);top:54%}#controls{gap:12px;top:80%}#orbit{top:68%;width:122%}footer{height:10%;font-size:11px}#caption{top:-5vh;font-size:21px}#swatches button{width:39px}.arrow{width:44px;height:44px}#scroll{font-size:11px}#line{width:15vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-height:700px){#caption{font-size:18px}header{font-size:12px}} </style><link rel="stylesheet" href="atelier.css?speed45">
+<link rel="stylesheet" href="show.css?fast49"><link rel="stylesheet" href="archive33.css?fast49"><link rel="stylesheet" href="layers.css?fast49"><link rel="stylesheet" href="relief.css?speed45"><link rel="stylesheet" href="forms.css?fast49"><link rel="stylesheet" href="print-finish.css?speed45"><link rel="stylesheet" href="choices.css?speed45"><link rel="stylesheet" href="photo-studio.css?studio47"><link rel="stylesheet" href="room-previews.css?mobile46"><link rel="stylesheet" href="footer.css?speed45"><body class="v2"><main id="home"><article><div id=tint></div><div class=rays></div>
+<header><div class=brand><svg viewBox="3 3.8 24 30.4" fill="none" stroke="#906237"><path stroke-width="1.45" d="M15 19C12 15.8 11 15 9.3 15a4 4 0 0 0 0 8C13 23 17 15 20.7 15a4 4 0 0 1 0 8C19 23 18 22.2 15 19Z"/></svg>MEMORIAL</div>
+<nav><select aria-label="Design"><option>01　Constellation</option><option>02　Family archive</option><option>03　Gallery</option><option>04　Close-up</option><option>05　Premiere</option></select><a href="#forms">Shapes</a><a href="#craft">Our craft</a><a href="#past">Old photos</a><a href="#faq">FAQ</a></nav>
+<a class="cta" href="#order">Create a portrait　↗</a></header>
+<div class=intro><div class=kicker>Handcrafted portraits</div><h1></h1></div>
+<p class="legacy">Give your memories<br>a <strong>future</strong>.</p><div id=set><div class="print"><div class="memory on" style="--x:-25%;--y:-25%"><img fetchpriority="high" width="1254" height="1254" alt="" src="compact/archive-prints.avif" onerror="this.onerror=null;this.src='archive-prints.webp'"></div></div></div><div id=orbit></div><div id=stage role=group aria-label="Four frames"></div>
+<div class=row id=controls><button class=arrow id=prev aria-label="Previous frame">←</button><div class=row id=swatches></div><button class=arrow id=next aria-label="Next frame">→</button></div>
+<footer><div id=counter class=row><b>01</b><div id=line><div></div></div>04</div><button id=caption aria-live=polite data-info=0></button><button id=scroll>Scroll to rotate　↓</button></footer>
+</article></main><dialog><h2></h2><p></p><button onclick="this.parentNode.close()">Close　×</button></dialog>
+<div id="shop">
+<section id="layers" aria-label="Portrait layers"><div class="layerScene"><div class="layerView" aria-hidden="true"><div class="assembly"><div class="stone"></div><div class="ink"></div><div class="resin"></div></div></div><div class="layerText"><small>Anatomy of a portrait</small><h2></h2><p></p><button class="timeNote" aria-haspopup="dialog">Handcrafted in 3–5 days　ⓘ</button></div><div class="layerSteps"></div></div></section>
+<section id="range">
+<small>The collection　 /　 Four finishes</small><h2 id="headline"></h2>
+<div id="products"></div>
+</section>
+<section id="past"><div class="archiveRun"><div class="split archiveScene">
+<div class="album" role="group" aria-label="Family album from the first kiss to the grandchildren"><i class="church"></i><i class="kiss"></i><i class="dog"></i><i class="elder"></i><i class="couple"></i><div></div><div></div></div>
+<div><small>The family archive</small><h2>You remember these moments.<br><span>Make them last!</span></h2>
+<p>Choose an old photograph you treasure.</p>
+<p>Photograph it in daylight <strong>without flash</strong>. Keep all four corners in view.</p>
+<p>Email us the original full-size image.</p>
+<p><b>We work our magic.</b>We retouch your photo, print the portrait directly onto your chosen shape and seal it with clear epoxy resin.</p>
+<a class="cta" href="#order" id="restore">Prepare an enquiry　↗</a></div></div>
+</div>
+<div id="heirloom">
+<svg aria-hidden="true" width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="currentColor"><path d="M2 11 11 2H35L44 11 23 32Z M2 11H44 M11 2 15 11 23 32 31 11 35 2 M15 11 23 2 31 11"/></svg>
+<h2>A lasting memory. <span>A gift for generations.</span></h2>
+<p>An old photograph is a diamond in the rough. Beneath the marks of time is a smile you still recognise.</p>
+<p>We restore the portrait and UV-print it directly onto engineered stone. We coat just the oval with clear epoxy resin and polish it by hand.</p>
+<p>One day, when your grandchildren ask “Who is that?”, you will have a whole story to tell.</p>
+</div>
+</section>
+<section id="craft" aria-label="Our craft">
+<div class="bench">
+<div class="reel" aria-hidden="true"></div>
+<div class="folio">M E M O R I A L　 <i></i>　 HOW WE MAKE YOUR PORTRAIT</div>
+<div class="chapters"></div>
+<div class="track" role="group" aria-label="Stages of craftsmanship"></div>
+</div>
+</section>
+<section id="gift"><small>A gift with a dedication</small><h2>What would you write on the back of a photo?</h2>
+<div id="quotes"></div></section>
+<section id="order" class="split">
+<div id="sample"><div id="preview"></div><em></em></div>
+<form><small>A memory to keep</small><h2>Create your portrait</h2>
+<div class="pair"><div>Finish<select aria-label="Finish" id="finish"></select></div><div>Size<select aria-label="Size" id="size"><option>Small</option><option>Large</option><option>Help me choose</option></select></div></div>
+<label>Choose a photo　＋<input type=file accept="image/png,image/jpeg,image/webp"></label>
+<button type="button" id="reset" hidden>Remove photo</button>
+<p>Your photo stays on your device. The preview shows an approximate crop.</p>
+<select aria-label="Photo preparation" id="prep"><option>Digital photo ready to print</option><option>Restoration assessment</option></select>
+<textarea maxlength="120" aria-label="Dedication" placeholder="Personal message (optional)"></textarea>
+<p>We confirm the price, exact dimensions and timing after reviewing your photo.</p>
+<button class="cta">Review enquiry　→</button></form>
+</section>
+<section id="faq"><small>Before you choose</small><h2>Frequently asked questions</h2>
+<details><summary>Can I choose a different frame colour?</summary>Yes. You can pair any photo with any of our four finishes.</details>
+<details><summary>How do I choose a size?</summary>The frame comes in one size and four finishes. Ovals come in five sizes from 9 × 12 to 15 × 20 cm and rectangles in nine sizes from 9 × 12 to 40 × 60 cm.</details>
+<details><summary>Can my photo stay black and white?</summary>Yes. We can preserve the original tones when we retouch your photo. Tell us what you would like to keep.</details>
+<details><summary>How do I care for my portrait?</summary>Use a soft microfibre cloth. Avoid abrasive cleaners and rough sponges.</details>
+</section>
+</div>
+<footer id="siteFooter"><a href="#home">MEMORIAL　↑</a><a href="#order">Create a portrait　↗</a></footer>
+<dialog id="handwork" aria-labelledby="handTitle"><form method="dialog"><button aria-label="Close">×</button></form><small>Handcrafted</small><h2 id="handTitle">Why does it take 3–5 days?</h2><p>Allow at least three days. We usually need 3–5 days because both the stone and the resin must set before we finish them by hand.</p><div></div><strong>One moment in your life. A gift for generations.</strong></dialog>
+<script defer src="print-finish.js?speed45"></script><script defer src="casting-profile.js?fast49"></script><script defer src="en-archive33.js?fast49"></script><script defer src="en-atelier.js?speed45"></script><script defer src="en-layers.js?fast49"></script><script defer src="relief.js?speed45"></script><script defer src="language.js?speed45"></script><script defer src="room-previews.js?speed45"></script><script defer src="photo-studio.js?studio47"></script><script defer src="forms.js?fast49"></script><script defer src="cards.js?speed45"></script><script defer src="footer.js?speed45"></script></html>
