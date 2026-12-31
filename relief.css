@@ -1,0 +1,31 @@
+:root {
+ --paper-depth:inset 1px 1px 2px #fff9,1px 2px 2px #25180777,3px 6px 6px #24130744,8px 18px 22px #24130740,15px 34px 46px -9px #24130740;
+ --glint:radial-gradient(ellipse 75% 55% at var(--light-x,28%) var(--light-y,0%),#fff5,transparent 90%);
+}
+header,footer{box-shadow:0 1px #fffa,0 9px 16px -16px #43290c66}
+header,footer,.legacy,#shop :is(#range,#gift,#faq) h2{text-shadow:0 1px #fff9,0 3px 4px #56381922}
+#shop :is(#past,#layers,#craft,#order) :is(h2,small),.end{text-shadow:0 1px 1px #000b,0 4px 8px #0005,0 12px 22px #0003}
+#shop :is(#past,#layers,#craft,#order) p{text-shadow:0 1px 2px #0008}
+body :is(.cta,.arrow,header select,header .language,#order label,.switchCast,#swatches i,dialog button,#order select,.shapePicker button){box-shadow:none;text-shadow:none;background-image:none;transition:background-color .2s,color .2s,border-color .2s}
+body :is(.cta,.arrow,#order label):is(:hover,:active){transform:none}
+header select:hover,.arrow:hover{border-color:currentColor}
+#order :is(select,textarea):focus-visible{outline:2px solid #efca8a;outline-offset:3px}
+#faq details{margin-block:14px;padding-inline:1.2em;border-radius:10px;background:linear-gradient(165deg,#fff9,#fff2);box-shadow:inset 0 1px #fff,0 2px 2px #51381522,0 10px 24px -9px #51381540}
+dialog{box-shadow:inset 1px 1px #fffa,0 4px 8px #0005,0 30px 80px #0007}
+.v2 #home #set .print,#shop #range #products span,#shop #gift #quotes button{box-shadow:var(--paper-depth)}
+#shop #past .album div{box-shadow:1px 3px 2px #0009,4px 9px 8px #0006,10px 24px 23px #0005,20px 46px 55px #0004}
+#home #stage .item svg,#layers .assembly .stone{
+ filter:drop-shadow(-1px -1px 1px #fff7) drop-shadow(1px 3px 1px #170f0977) drop-shadow(5px 10px 6px #110c084d) drop-shadow(11px 22px 14px #150f0844)
+}
+#order #preview button[aria-pressed=true]{filter:drop-shadow(-1px -1px 1px #fff7) drop-shadow(1px 4px 2px #0009) drop-shadow(6px 17px 10px #0009)}
+#order #preview button:focus-visible{filter:drop-shadow(0 0 5px #ffdc95) drop-shadow(0 8px 7px #0009)}
+#products span,#quotes button,#craft .benchPhoto{position:relative;isolation:isolate}
+#products span:after,#quotes button:after,#past .album div:before,#craft .benchPhoto:after,#preview button:after,#stage .item:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:var(--glint);mix-blend-mode:soft-light;box-shadow:inset 1px 2px 2px #fffa,inset -2px -3px 5px #0004;
+}
+#craft .benchPhoto:after{box-shadow:none;opacity:.5}
+#preview button:after,#stage .item:before{inset:20% 21%;border-radius:50%;mix-blend-mode:screen;opacity:.64;animation:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #shop #products button:hover span,#shop #quotes button:hover{box-shadow:var(--paper-depth),0 20px 26px #27180929}
+}
