@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 160 160">
+<title>Handmade for you</title>
+<defs>
+<path id="wax" d="M-65-21 Q-72-38-50-47 C-38-54-37-72-17-69 Q-6-67 7-72 C24-76 28-62 43-58 Q66-53 65-32 C64-17 76-13 70 8 Q66 17 67 29 C68 45 47 47 42 57 Q35 71 14 67 C0 66-6 77-23 69 Q-35 62-48 59 C-66 54-57 39-69 27 Q-78 15-70 2 Q-62-9-65-21Z"/>
+<linearGradient id="rim" x2=".7" y2="1">
+<stop stop-color="#6e0109"/><stop offset=".19" stop-color="#ff7964"/><stop offset=".24" stop-color="#e22324"/><stop offset=".48" stop-color="#96000e"/><stop offset=".73" stop-color="#eb2925"/><stop offset=".94" stop-color="#83000b"/><stop offset="1" stop-color="#430009"/>
+</linearGradient>
+<radialGradient id="face" cx=".62" cy=".72" r=".75"><stop stop-color="#e02421"/><stop offset=".78" stop-color="#a40311"/><stop offset="1" stop-color="#54000b"/></radialGradient>
+<path id="top" d="M-43 0a43 43 0 0 1 86 0"/>
+<path id="bottom" d="M-52 0a52 52 0 0 0 104 0"/>
+<g id="mark" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="16" letter-spacing="1">
+<text><textPath href="#top" startOffset="50%">HANDMADE</textPath></text>
+<text font-size="14" letter-spacing=".3"><textPath href="#bottom" startOffset="50%">ONLY FOR YOU</textPath></text>
+<path fill="none" stroke="currentColor" stroke-width="4.6" d="M0 0C-7-8-10-10-14-10a10 10 0 0 0 0 20C-5 10 5-10 14-10a10 10 0 0 1 0 20C10 10 7 8 0 0Z"/>
+<circle cx="-49" cy="5" r="2.6"/><circle cx="49" cy="5" r="2.6"/>
+<circle r="32" fill="none" stroke="currentColor" stroke-width="1.4"/>
+</g></defs>
+<use href="#wax" y="4" fill="#500009"/>
+<use href="#wax" fill="url(#rim)" stroke="#87000a"/>
+<circle r="61" fill="url(#rim)" stroke="#78030c" stroke-width="2"/>
+<circle r="57" fill="url(#face)" stroke="#ff7663" stroke-width="1.5"/>
+<path d="M-62-31Q-59-40-48-43M-30-62Q-24-68-15-66M43-54Q60-49 61-38" fill="none" stroke="#ffb5a2" stroke-width="2.5" stroke-linecap="round"/>
+<use href="#mark" y="2" x="1" fill="#510006" color="#510006"/>
+<use href="#mark" fill="#ffdb9c" color="#ffbf89"/>
+</svg>

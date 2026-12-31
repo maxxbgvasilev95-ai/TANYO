@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="paper" x2="1" y2="1">
+   <stop stop-color="#181714"/><stop offset=".23" stop-color="#49443d"/><stop offset=".45" stop-color="#24211e"/><stop offset=".49" stop-color="#534c41"/><stop offset=".5" stop-color="#161411"/>
+  </linearGradient>
+  <g id="tab">
+   <path fill="#130f0a" d="M0 0H120L0 120Z"/>
+   <path fill="url(#paper)" d="M2 2H118L2 118Z"/>
+   <path fill="none" stroke="#bea47a" stroke-width="2" d="M7 101V7H101ZM1 114L114 1"/>
+   <path fill="none" stroke="#0c0b09" stroke-width="2" d="M1 1L58 58"/>
+   <path fill="none" stroke="#fff4d94d" stroke-width="2" d="M4 1L60 57"/>
+  </g>
+ </defs>
+ <use href="#tab"/><use href="#tab" transform="rotate(90 500 500)"/><use href="#tab" transform="rotate(180 500 500)"/><use href="#tab" transform="rotate(270 500 500)"/>
+</svg>
