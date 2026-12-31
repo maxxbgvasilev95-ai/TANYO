@@ -1,0 +1,141 @@
+#layers{height:340svh;padding:0;border:0;background:#101113;color:#fff0d6}
+.layerScene{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse 17% 4% at 68% 82%,#0007,transparent),radial-gradient(ellipse 52% 62% at 69% 39%,#86888b,#474a4e 44%,transparent 100%),linear-gradient(145deg,#282a2d,#101113 80%)}
+.layerScene:after{content:'';position:absolute;bottom:0;left:0;height:2px;background:#d6af79;width:100%;transform-origin:left;transform:scaleX(var(--progress,0))}
+.layerText{position:absolute;left:6%;width:30%;top:44%;transform:translateY(-50%)}
+.layerText small{color:#edc790}
+#shop #layers h2{font-size:min(5.1vw,8.5svh);margin:24px 0}
+.layerText p{max-width:34ch;font-size:clamp(16px,1.3vw,22px);line-height:1.55}
+.layerSteps{position:absolute;left:6%;right:6%;bottom:6%;display:flex;gap:2vw}
+.layerSteps button{flex:1;justify-content:start;padding:12px 0;border-top:1px solid #fff4;color:#ebd9c5}
+.layerSteps button[aria-current=true]{border-color:#f6cb84;color:#f6cb84}
+.layerView{position:absolute;inset:0 0 12% 35%;perspective:220vw;perspective-origin:50% 50%}
+.assembly{position:absolute;top:50%;left:50%;width:min(30vw,49svh);aspect-ratio:4/5;transform-style:preserve-3d}
+.assembly>div,.assembly svg{position:absolute;inset:0;width:100%;height:100%}
+.assembly .stone{filter:drop-shadow(6px 20px 14px #15090055)}
+.assembly .blank,.assembly .ink,.assembly .resin{position:absolute;inset:19.8% 20.8%;width:auto;height:auto;border-radius:50%}
+.blank{background:radial-gradient(ellipse at 65% 70%,#fff5dc,#e1c4a4 83%,#936744);box-shadow:inset 4px 5px 13px #65492977}
+.assembly .ink{background:image-set(url(layer-family.avif) type("image/avif"),url(layer-family.webp) type("image/webp")) center / cover;box-shadow:0 3px 4px #18090066}
+.assembly .resin{background:linear-gradient(122deg,#fff8,transparent 24%,#fff1 52%,transparent 69%,#ffe4bc55),radial-gradient(ellipse at center,transparent 60%,#fffa 69%,#a77543aa 70%,#fff9 71%);border:1px solid #fff9;box-shadow:inset 5px 2px 6px #fff9,inset -6px -4px 7px #c3895277,3px 1px 2px #f7e5cd;overflow:hidden}
+.resin:before{content:'';position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 39%,#fffa 42%,#fff1 48%,transparent 50%);transform:translateX(calc(var(--beam) - 100%))}
+@media(max-width:760px){
+#layers{height:310svh}
+.layerView{inset:0 0 59%;perspective:300vw}
+.assembly{width:min(42vw,25svh)}
+.layerText{top:51%;transform:none;width:88%}
+#shop #layers h2{font-size:min(10vw,5.4svh);margin:6px 0}
+.layerText p{font-size:clamp(13px,1.9svh,17px);max-width:100%;line-height:1.38;margin:6px 0}
+.layerSteps{bottom:3%;gap:0 4%;display:grid;grid-template-columns:48% 48%}
+.layerSteps button{font-size:13px;padding:4px 0;min-height:36px}
+}
+.castFilm,.making .layerView{display:none}
+.making{background:radial-gradient(ellipse at 42% 42%,#484b50,#111214 72%)}
+.making .castFilm{display:block;position:absolute;right:0;top:0;width:61%;height:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.castFilm div{position:absolute;width:max(61vw,100svh);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background-repeat:no-repeat}
+.making .castFilm div:first-child{background-image:url(stone-cast.webp);background-size:cover;background-position:center}
+.making .castFilm div:not(:first-child){background-image:url(workshop.webp);background-size:200% 200%}
+.castFilm:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 65%,#111214c7 89%,#111214)}
+#layers .switchCast{border:1px solid #e8c89780;border-radius:30px;padding:8px 21px;color:#ffe4b9;margin-top:1svh;font-size:15px}
+#layers .switchCast:hover{background:#ffffff18}
+.making .layerText{width:34%}
+#shop .making .layerText h2{font-size:min(5vw,8vh)}
+@media(min-width:761px){
+.making .castFilm{width:min(61vw,110svh)}
+.castFilm div{width:min(max(61vw,100svh),110svh)}
+}
+@media(max-width:760px){
+.making .castFilm{width:100%;height:49%;mask-image:linear-gradient(#000 76%,transparent)}
+.castFilm div{width:max(100vw,49svh)}
+.castFilm:after{display:none}
+#layers .layerText{top:46%;width:89%}
+#shop #layers .layerText h2{font-size:min(8.7vw,4.7svh)}
+#layers .switchCast{margin:0;padding:4px 0;border:none;font-size:14px;min-height:32px}
+#layers .layerSteps{bottom:1.5%}
+}
+@media(max-width:760px) and (max-height:720px){
+#layers .layerText{top:42%}
+#layers .layerText p{font-size:12px}
+#layers .layerSteps button{min-height:30px}
+#layers .layerView{bottom:59%}
+}
+#layers .timeNote{display:block;color:#ffda99;padding:0;text-align:left;font-size:clamp(14px,1.15vw,20px);min-height:36px}
+#layers .timeNote:hover{text-decoration:underline}
+#handwork{width:min(92vw,640px);max-height:85svh;padding:clamp(22px,4vw,48px);background:#fff6e6;color:#382015;overscroll-behavior:contain;line-height:1.55}
+#handwork form{position:sticky;top:0;float:right}
+#handwork button{border-radius:50%;width:44px;background:#382015;color:white;font-size:25px}
+#handwork h2{font:normal clamp(30px,4vw,46px)/1 Book;margin:16px 0}
+#handwork h3{margin:24px 0 0;color:#87501f}
+#handwork p{margin:6px 0 15px}
+#handwork strong{font:normal 28px/1.1 Ink}
+#handwork::backdrop{background:#160b05bd}
+@media(min-width:761px){#shop #layers h2{font-size:min(4.5vw,7.2svh);margin:2svh 0}.layerText p{font-size:clamp(15px,1.2vw,21px);line-height:1.45;margin:1svh 0}}
+@media(max-width:760px){#layers .timeNote{min-height:30px}#layers .layerText{top:43%}.making .castFilm{height:45%}}
+@media(max-width:760px) and (max-height:720px){#layers .layerText{top:35%}.making .castFilm{height:36%}#layers .layerView{bottom:65%}}
+.assembly .ink,.assembly .resin{inset:21% 24% 21.5% 23.3%}
+.layerScene:not(.making):before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse 52% 55% at 100% 0%,#ffe4ba47,transparent),linear-gradient(127deg,transparent 31%,#ffe6c116 44%,#ffeace30 53%,#ffe6c112 62%,transparent 74%);
+ mask-image:linear-gradient(to bottom left,#000 15%,transparent 73%)
+}
+.portraitKey,.airPlane{position:absolute;inset:0;pointer-events:none}
+.portraitKey{background:linear-gradient(127deg,transparent 35%,#ffe6bd18 54%,#fff2db06 64%,transparent 73%);mask-image:linear-gradient(to bottom left,#000 22%,transparent 72%);mix-blend-mode:screen}
+.airPlane{inset:-10%;mask-image:linear-gradient(90deg,transparent 35%,#000 53%)}
+.airPlane>div{position:absolute;inset:0;animation:airDrift 34s ease-in-out infinite alternate paused}
+.plane1>div{animation-duration:23s;animation-delay:-13s;animation-direction:alternate-reverse}
+.plane2>div{animation-duration:17s;animation-delay:-6s}
+.inLight:not(.making) .airPlane>div{animation-play-state:running}
+.making :is(.airPlane,.portraitKey){display:none}
+@keyframes airDrift{from{transform:translate3d(3%,-4%,0)}to{transform:translate3d(-4%,5%,0)}}
+#shop #layers .assembly :is(.stone,.portraitReverse){filter:drop-shadow(-1px 2px 2px #1a100a44) drop-shadow(var(--castX,-9px) var(--castY,14px) 13px #130f0d66)}
+@media(max-width:760px){
+ .airPlane,.portraitKey{bottom:51%;mask-image:linear-gradient(#000 65%,transparent)}
+ #shop #layers .assembly :is(.stone,.portraitReverse){filter:drop-shadow(var(--castX,-9px) var(--castY,14px) 9px #130f0d7a)}
+}
+@media(prefers-reduced-motion:reduce){.airPlane>div{animation:none}}
+.assembly :is(.stone,.ink,.resin){backface-visibility:hidden}
+@media(max-width:760px) and (max-height:720px){
+ #layers .layerView{bottom:66%}
+ #layers .assembly{width:min(42vw,21svh)}
+}
+
+@media(max-height:540px) and (orientation:landscape){
+ #layers{height:310svh}
+ #layers .layerView{inset:0 0 13% 41%;perspective:220vw}
+ #layers .assembly{width:min(26vw,47svh)}
+ #layers .layerText{left:4%;width:37%;top:43%;transform:translateY(-50%)}
+ #shop #layers .layerText h2{font-size:min(4.4vw,7.3svh);margin:1svh 0}
+ #layers .layerText p{font-size:clamp(12px,3.2svh,15px);line-height:1.28;margin:1svh 0;max-width:none}
+ #layers .timeNote,#layers .switchCast{min-height:28px;padding:0;font-size:13px;border:none;margin:0}
+ #layers .layerSteps{display:flex;bottom:1.5%;left:4%;right:4%;gap:2vw}
+ #layers .layerSteps button{padding:4px 0;min-height:34px;font-size:clamp(10px,1.8vw,14px)}
+ .making .castFilm{width:58%;height:88%;mask-image:linear-gradient(90deg,transparent,#000 20%)}
+ .castFilm div{width:max(58vw,88svh)}
+ .airPlane,.portraitKey{bottom:0;mask-image:linear-gradient(90deg,transparent 35%,#000 55%)}
+}
+
+/* Keep the model's stage stable as the description changes. */
+@media(max-width:760px), (max-height:540px) and (orientation:landscape) and (pointer:coarse){
+ #layers .layerSteps{display:none}
+ #layers .layerText{top:auto;bottom:max(14px,env(safe-area-inset-bottom));transform:none}
+}
+@media(max-width:760px) and (orientation:portrait), (max-width:760px) and (min-height:541px){
+ #layers .layerView{inset:0 0 max(40%,min(260px,46svh));perspective:420vw}
+ #layers .assembly{width:min(52vw,35svh)}
+ #layers .airPlane,#layers .portraitKey{bottom:38%}
+ #layers .making .castFilm{height:54%}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .airPlane>div::before,.airPlane>div::after{
+  content:"";position:absolute;inset:0;opacity:0;
+  background-image:var(--spark0);animation:goldDust var(--pulse,6.7s) ease-in-out infinite paused;
+ }
+ .airPlane>div::after{background-image:var(--spark1);animation-duration:calc(var(--pulse,6.7s) * 1.31);animation-delay:-3.2s}
+ .plane1{--pulse:4.9s;--glow:.85}
+ .plane2{--pulse:7.6s;--glow:.33}
+ .inLight:not(.making) .airPlane>div::before,.inLight:not(.making) .airPlane>div::after{animation-play-state:running}
+ @keyframes goldDust{
+  0%,12%,33%,66%,87%,100%{opacity:0}
+  20%{opacity:var(--glow,.48)}
+  74%{opacity:calc(var(--glow,.48) * .65)}
+ }
+}

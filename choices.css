@@ -1,0 +1,52 @@
+#order{overflow:clip}
+.choiceStage{position:relative;width:min(100%,108svh);margin:auto;aspect-ratio:1.55;isolation:isolate}
+.choiceGallery{position:absolute;inset:0;pointer-events:none;z-index:4}
+.choiceGallery button{
+ position:absolute;top:50%;left:50%;width:21%;padding:0;border:none;background:none;box-shadow:none;
+ cursor:pointer;pointer-events:auto;filter:drop-shadow(2px 8px 8px #0008);
+ transform:translate(-50%,-50%) translate(var(--x),var(--y)) rotate(var(--r));
+ transition:transform .65s cubic-bezier(.2,.72,.24,1),opacity .4s;
+}
+.choiceGallery button:nth-child(1){--x:-173%;--y:-52%;--r:-11deg;--exit:-550%,0%}
+.choiceGallery button:nth-child(2){--x:-164%;--y:56%;--r:7deg;--exit:0%,430%}
+.choiceGallery button:nth-child(3){--x:173%;--y:-52%;--r:10deg;--exit:0%,-430%}
+.choiceGallery button:nth-child(4){--x:164%;--y:56%;--r:-7deg;--exit:550%,0%}
+.choiceGallery button:nth-child(5){--x:-52%;--y:-8%;--r:-4deg;--exit:-360%,-350%}
+.choiceGallery button:nth-child(6){--x:53%;--y:8%;--r:4deg;--exit:360%,350%}
+.choiceGallery button:nth-child(n+5){width:24%}
+.choiceGallery svg{display:block;width:100%}
+.choiceGallery .slab{height:auto;width:100%;--height:30vw}
+/* Keep the pointer target and its gallery coordinates fixed while the art grows. */
+.choiceGallery button > :is(svg,.slab){
+ pointer-events:none;
+ transform-origin:center;
+}
+.choiceGallery button:focus-visible{outline:2px solid #ffdc95;outline-offset:4px}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .choiceGallery button > :is(svg,.slab){
+  transition:transform .36s cubic-bezier(.25,.65,.3,1);
+ }
+ .choiceGallery:not(.scattered) button:hover > :is(svg,.slab){
+  transform:scale(1.022);
+ }
+}
+.choiceGallery.scattered button{pointer-events:none;opacity:0;transform:translate(-50%,-50%) translate(var(--exit)) rotate(36deg) scale(.72);transition-timing-function:cubic-bezier(.42,0,.68,.7);transition-delay:0s,.14s}
+.choiceGallery.scattered .chosen{transform:translate(-50%,-50%) scale(1.95);transition:transform .55s ease,opacity .18s .36s;z-index:3}
+#order .choiceStage #preview,#order .choiceStage #slabView{position:absolute;inset:0;width:100%;margin:0;aspect-ratio:auto;display:grid;place-content:center}
+/* The selected frame already has its own shadow. Avoid filtering the entire stage twice. */
+#order .choiceStage #preview{filter:none}
+#order .choiceStage #preview button{display:none}
+#order .choiceStage #preview button[aria-pressed=true]{display:block;position:static;width:auto;height:auto;transform:none;pointer-events:none}
+#order .choiceStage #preview svg{width:min(31vw,49svh)}
+#order .choiceStage #slabView .slab{--height:min(32vw,54svh);margin-bottom:10px}
+#order .allShapes{border:1px solid #edd0a380;border-radius:40px;padding:11px 20px;font-size:16px;background:none;color:#edd0a3;cursor:pointer;margin:12px auto}
+@media(max-width:999px){
+ .choiceStage{aspect-ratio:1.29}
+ #order .choiceStage #preview svg{width:min(50vw,49svh)}
+ #order .choiceStage #slabView .slab{--height:min(51vw,52svh)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .choiceStage:has(.scattered) :is(#preview,#slabView){animation:choiceReveal .57s both}
+ @keyframes choiceReveal{0%,55%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.choiceGallery button{transition:none!important}}
